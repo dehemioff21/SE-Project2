@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Media Item - Bubby</title>
+<link rel="stylesheet" href="../../assets/css/admin-dashboard.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+.main-content{margin-left:250px;padding:2rem;min-height:100vh;background:#f8fafc;}
+.media-detail{background:#fff;border-radius:16px;box-shadow:0 4px 20px -6px rgba(0,0,0,.08);padding:2rem;max-width:1200px;margin:0 auto;}
+.media-detail h1{font-size:1.8rem;margin:.2rem 0 .4rem;color:#222;font-weight:700;}
+.media-detail .meta{font-size:.8rem;font-weight:600;color:#777;letter-spacing:.5px;text-transform:uppercase;margin-bottom:1rem;}
+.media-detail p.description{line-height:1.55;font-size:.9rem;color:#444;margin-bottom:1.5rem;white-space:pre-wrap;}
+.media-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));}
+.media-grid figure{margin:0;position:relative;background:#fff;border:1px solid #eee;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06);display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;}
+.media-grid img, .media-grid video{width:100%;height:100%;object-fit:cover;}
+.badge-kind{position:absolute;top:.5rem;left:.5rem;background:rgba(0,0,0,.55);color:#fff;font-size:.6rem;padding:.25rem .45rem;border-radius:10px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;}
+.folder-path{position:absolute;bottom:2rem;left:.5rem;right:.5rem;background:rgba(0,0,0,.7);color:#fff;font-size:.6rem;padding:.25rem .45rem;border-radius:6px;font-weight:500;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.file-name{position:absolute;bottom:.5rem;left:.5rem;right:.5rem;background:rgba(0,0,0,.7);color:#fff;font-size:.6rem;padding:.25rem .45rem;border-radius:6px;font-weight:500;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.delete-file-btn{position:absolute;top:.5rem;right:.5rem;background:rgba(220,53,69,.9);color:#fff;border:none;border-radius:50%;width:25px;height:25px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.6rem;opacity:0;transition:all .3s ease;z-index:10;}
+.media-grid figure:hover .delete-file-btn{opacity:1;}
+.delete-file-btn:hover{background:rgba(220,53,69,1);transform:scale(1.1);}
+.back-link{display:inline-flex;align-items:center;gap:.4rem;font-size:.75rem;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:#ff8c00;text-decoration:none;margin-bottom:1rem;}
+.back-link i{font-size:.9rem;}
+.empty-note{grid-column:1/-1;text-align:center;padding:2rem;color:#888;font-size:.85rem;}
+</style>
+</head>
+<body>
+<div class="dashboard-container">
+    <aside class="sidebar">
+        <div class="logo"><h2><i class="fas fa-graduation-cap"></i> EduAdmin</h2></div>
+        <nav class="nav-menu">
+            <!-- Dashboard Section -->
+            <div class="nav-section">
+                <div class="nav-section-title">Dashboard</div>
+                <a href="admin-dashboard.html" class="nav-item">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('kids')">
+                    <i class="fas fa-child"></i>
+                    <span>Kids</span>
+                </a>
+                <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('teachers')">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <span>Teachers</span>
+                </a>
+                <a href="class-management.html" class="nav-item">
+                    <i class="fas fa-school"></i>
+                    <span>Classes</span>
+                </a>
+            </div>
+
+            <!-- Management Section -->
+            <div class="nav-section">
+                <div class="nav-section-title">Management</div>
+                <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('attendance')">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Attendance</span>
+                </a>
+                <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('finance')">
+                    <i class="fas fa-dollar-sign"></i>
+                    <span>Finance</span>
+                </a>
+                <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('events')">
+                    <i class="fas fa-calendar"></i>
+                    <span>Events & Activities</span>
+                </a>
+                <a href="meal-management.html" class="nav-item">
+                    <i class="fas fa-utensils"></i>
+                    <span>Meal</span>
+                </a>
+                <a href="media-gallery.html" class="nav-item active">
+                    <i class="fas fa-images"></i>
+                    <span>Media & Gallery</span>
+                </a>
+            </div>
+
+            <!-- Communication Section -->
+            <div class="nav-section">
+                <div class="nav-section-title">Communication</div>
+                <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('messages')">
+                    <i class="fas fa-envelope"></i>
+                    <span>Messages</span>
+                </a>
+            </div>
+
+            <!-- Account Section -->
+            <div class="nav-divider"></div>
+            <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('settings')">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+            <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('profile')">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+            <a href="../../auth/login.html" class="nav-item">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Log Out</span>
+            </a>
+        </nav>
+    </aside>
+    <main class="main-content">
+        <div class="header">
+            <div class="header-left">
+                <h1>Media Item</h1>
+                <span class="date" id="detailDate"></span>
+            </div>
+            <div class="header-right">
+                <div class="header-icons">
+                    <i class="fas fa-bell"></i>
+                    <div class="profile-info">
+                        <div class="profile-avatar css-avatar" data-initial="A">A</div>
+                        <div><span class="profile-name">Admin User</span><span class="profile-role">Admin</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="media-detail" id="mediaDetail">
+            <a href="media-gallery.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to gallery</a>
+            <div style="margin-bottom: 1rem; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                <button id="editBtn" style="padding: 0.5rem 1rem; background: #28a745; color: white; border: none; border-radius: 6px; cursor: pointer;">
+                    <i class="fas fa-edit"></i> Edit
+                </button>
+                <button id="createNewBtn" style="padding: 0.5rem 1rem; background: #17a2b8; color: white; border: none; border-radius: 6px; cursor: pointer;">
+                    <i class="fas fa-plus"></i> Create New
+                </button>
+                <button id="selectAllBtn" style="padding: 0.5rem 1rem; background: #007bff; color: white; border: none; border-radius: 6px; cursor: pointer;">
+                    <i class="fas fa-check-square"></i> Select All
+                </button>
+                <button id="deleteSelectedBtn" style="padding: 0.5rem 1rem; background: #dc3545; color: white; border: none; border-radius: 6px; cursor: pointer; display: none;">
+                    <i class="fas fa-trash"></i> Delete Selected
+                </button>
+                <button id="deleteMediaBtn" style="padding: 0.5rem 1rem; background: #dc3545; color: white; border: none; border-radius: 6px; cursor: pointer;">
+                    <i class="fas fa-trash"></i> Delete Media Item
+                </button>
+                <span id="selectedCount" style="color: #666; font-size: 0.9rem;"></span>
+            </div>
+            <div id="detailContent">Loading...</div>
+            
+            <!-- Edit Form (hidden by default) -->
+            <div id="editForm" style="display: none; margin-top: 2rem; padding: 2rem; background: #f8f9fa; border-radius: 12px; border: 1px solid #dee2e6;">
+                <h3 style="margin-bottom: 1.5rem; color: #333;">Edit Media Item</h3>
+                <form id="mediaEditForm">
+                    <div style="margin-bottom: 1rem;">
+                        <label for="editTitle" style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #333;">Title</label>
+                        <input type="text" id="editTitle" name="title" style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem;" required>
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <label for="editDescription" style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #333;">Description</label>
+                        <textarea id="editDescription" name="description" rows="4" style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; resize: vertical;"></textarea>
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label for="editUploadDate" style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #333;">Upload Date</label>
+                        <input type="date" id="editUploadDate" name="uploadDate" style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem;">
+                    </div>
+                    <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                        <button type="button" id="cancelEditBtn" style="padding: 0.75rem 1.5rem; background: #6c757d; color: white; border: none; border-radius: 8px; cursor: pointer;">
+                            Cancel
+                        </button>
+                        <button type="submit" id="saveEditBtn" style="padding: 0.75rem 1.5rem; background: #28a745; color: white; border: none; border-radius: 8px; cursor: pointer;">
+                            Save Changes
+                        </button>
+                    </div>
+                </form>
+                <div id="editStatus" style="margin-top: 1rem; font-size: 0.9rem; font-weight: 600;"></div>
+            </div>
+        </div>
+    </main>
+</div>
+<script src="../../assets/js/config.js"></script>
+<script>
+const API_BASE = window.API_BASE_URL || 'http://localhost:5000';
+let currentMediaId = null;
+let selectedFiles = new Set();
+let currentMediaData = null;
+
+function qs(p){return new URLSearchParams(location.search).get(p);} 
+function fmtDate(d){return new Date(d).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});} 
+async function loadDetail(){
+  const id = qs('id');
+  if(!id){document.getElementById('detailContent').innerHTML='<p>Missing media id.</p>';return;}
+  currentMediaId = id;
+  try{const r=await fetch(`${API_BASE}/api/media/${id}`);const j=await r.json();if(!j.success) throw new Error(); const m=j.data; currentMediaData = m; document.getElementById('detailDate').textContent=fmtDate(m.uploadDate||m.createdAt); render(m);}catch(e){document.getElementById('detailContent').innerHTML='<p>Failed to load media item.</p>'}
+}
+function render(m){
+  const d=document.getElementById('detailContent');
+  const filesHtml = m.files && m.files.length ? 
+    m.files.map((f, index) => {
+      const folderInfo = f.folderPath ? `<div class="folder-path">📁 ${f.folderPath}</div>` : '';
+      return `<figure data-file-index="${index}" class="file-figure">
+        <input type="checkbox" class="file-checkbox" data-file-index="${index}" style="position:absolute;top:0.5rem;left:0.5rem;z-index:15;">
+        ${f.kind==='video'?`<video controls src='${f.url}'></video>`:`<img src='${f.url}' alt='${m.title}'>`}
+        <div class='badge-kind'>${f.kind}</div>
+        <button class="delete-file-btn" onclick="deleteFile('${m._id}', ${index})" title="Delete this file">
+          <i class="fas fa-trash"></i>
+        </button>
+        ${folderInfo}
+        <div class="file-name">${f.filename}</div>
+      </figure>`;
+    }).join('') : 
+    '<div class="empty-note">No files available</div>';
+  
+  d.innerHTML = `<h1>${m.title}</h1><div class="meta">${new Date(m.uploadDate||m.createdAt).toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'})}</div><p class="description">${m.description||''}</p><div class="media-grid">${filesHtml}</div>`;
+  
+  // Add event listeners for checkboxes
+  setupBulkSelection();
+}
+
+async function deleteFile(mediaId, fileIndex) {
+  if (!confirm('Are you sure you want to delete this file? This action cannot be undone.')) {
+    return;
+  }
+  
+  try {
+    const token = localStorage.getItem('token');
+    const response = await fetch(`${API_BASE}/api/media/${mediaId}/files/${fileIndex}`, {
+      method: 'DELETE',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { 'Authorization': `Bearer ${token}` } : {})
+      }
+    });
+    
+    if (response.status === 401 || response.status === 403) {
+      alert('Unauthorized. Please login as admin first.');
+      return;
+    }
+    
+    const result = await response.json();
+    if (result.success) {
+      // Remove the file from the UI
+      const fileElement = document.querySelector(`[data-file-index="${fileIndex}"]`);
+      if (fileElement) {
+        fileElement.remove();
+      }
+      
+      // If no files left, show empty message
+      const remainingFiles = document.querySelectorAll('.media-grid figure');
+      if (remainingFiles.length === 0) {
+        document.querySelector('.media-grid').innerHTML = '<div class="empty-note">No files available</div>';
+      }
+      
+      alert('File deleted successfully');
+    } else {
+      alert('Failed to delete file: ' + (result.message || 'Unknown error'));
+    }
+  } catch (error) {
+    console.error('Delete file error:', error);
+    alert('Failed to delete file. Please try again.');
+  }
+}
+
+function setupBulkSelection() {
+  const selectAllBtn = document.getElementById('selectAllBtn');
+  const deleteSelectedBtn = document.getElementById('deleteSelectedBtn');
+  const selectedCount = document.getElementById('selectedCount');
+  
+  // Clear previous selections
+  selectedFiles.clear();
+  updateUI();
+  
+  // Select All button
+  selectAllBtn.addEventListener('click', () => {
+    const checkboxes = document.querySelectorAll('.file-checkbox');
+    const allSelected = Array.from(checkboxes).every(cb => cb.checked);
+    
+    checkboxes.forEach(cb => {
+      cb.checked = !allSelected;
+      if (cb.checked) {
+        selectedFiles.add(parseInt(cb.dataset.fileIndex));
+      } else {
+        selectedFiles.delete(parseInt(cb.dataset.fileIndex));
+      }
+    });
+    
+    selectAllBtn.innerHTML = allSelected ? 
+      '<i class="fas fa-check-square"></i> Select All' : 
+      '<i class="fas fa-square"></i> Deselect All';
+    
+    updateUI();
+  });
+  
+  // Delete Selected button
+  deleteSelectedBtn.addEventListener('click', async () => {
+    if (selectedFiles.size === 0) return;
+    
+    if (!confirm(`Are you sure you want to delete ${selectedFiles.size} selected file(s)? This action cannot be undone.`)) {
+      return;
+    }
+    
+    try {
+      const token = localStorage.getItem('token');
+      const sortedIndices = Array.from(selectedFiles).sort((a, b) => b - a); // Delete from highest index first
+      
+      for (const fileIndex of sortedIndices) {
+        const response = await fetch(`${API_BASE}/api/media/${currentMediaId}/files/${fileIndex}`, {
+          method: 'DELETE',
+          headers: {
+            'Content-Type': 'application/json',
+            ...(token ? { 'Authorization': `Bearer ${token}` } : {})
+          }
+        });
+        
+        if (!response.ok) {
+          throw new Error(`Failed to delete file at index ${fileIndex}`);
+        }
+      }
+      
+      // Reload the page to show updated content
+      location.reload();
+    } catch (error) {
+      console.error('Bulk delete error:', error);
+      alert('Failed to delete selected files. Please try again.');
+    }
+  });
+  
+  // Individual checkbox change
+  document.addEventListener('change', (e) => {
+    if (e.target.classList.contains('file-checkbox')) {
+      const fileIndex = parseInt(e.target.dataset.fileIndex);
+      if (e.target.checked) {
+        selectedFiles.add(fileIndex);
+      } else {
+        selectedFiles.delete(fileIndex);
+      }
+      updateUI();
+    }
+  });
+  
+  function updateUI() {
+    const checkboxes = document.querySelectorAll('.file-checkbox');
+    const allSelected = checkboxes.length > 0 && Array.from(checkboxes).every(cb => cb.checked);
+    const someSelected = selectedFiles.size > 0;
+    
+    selectAllBtn.innerHTML = allSelected ? 
+      '<i class="fas fa-square"></i> Deselect All' : 
+      '<i class="fas fa-check-square"></i> Select All';
+    
+    deleteSelectedBtn.style.display = someSelected ? 'block' : 'none';
+    selectedCount.textContent = someSelected ? `${selectedFiles.size} file(s) selected` : '';
+  }
+}
+
+async function deleteMediaItem() {
+  if (!confirm('Are you sure you want to delete this entire media item? This action cannot be undone.')) {
+    return;
+  }
+  
+  try {
+    const token = localStorage.getItem('token');
+    const response = await fetch(`${API_BASE}/api/media/${currentMediaId}`, {
+      method: 'DELETE',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { 'Authorization': `Bearer ${token}` } : {})
+      }
+    });
+    
+    if (response.status === 401 || response.status === 403) {
+      alert('Unauthorized. Please login as admin first.');
+      return;
+    }
+    
+    const result = await response.json();
+    if (result.success) {
+      alert('Media item deleted successfully');
+      // Redirect back to gallery
+      window.location.href = 'media-gallery.html';
+    } else {
+      alert('Failed to delete media item: ' + (result.message || 'Unknown error'));
+    }
+  } catch (error) {
+    console.error('Delete media item error:', error);
+    alert('Failed to delete media item. Please try again.');
+  }
+}
+
+function showEditForm() {
+  if (!currentMediaData) return;
+  
+  // Populate form with current data
+  document.getElementById('editTitle').value = currentMediaData.title || '';
+  document.getElementById('editDescription').value = currentMediaData.description || '';
+  document.getElementById('editUploadDate').value = currentMediaData.uploadDate ? 
+    new Date(currentMediaData.uploadDate).toISOString().split('T')[0] : '';
+  
+  // Show edit form
+  document.getElementById('editForm').style.display = 'block';
+  
+  // Scroll to edit form
+  document.getElementById('editForm').scrollIntoView({ behavior: 'smooth' });
+}
+
+function hideEditForm() {
+  document.getElementById('editForm').style.display = 'none';
+  document.getElementById('editStatus').textContent = '';
+}
+
+async function saveMediaChanges() {
+  const title = document.getElementById('editTitle').value.trim();
+  const description = document.getElementById('editDescription').value.trim();
+  const uploadDate = document.getElementById('editUploadDate').value;
+  
+  if (!title) {
+    const statusEl = document.getElementById('editStatus');
+    statusEl.style.color = '#dc3545';
+    statusEl.textContent = 'Title is required';
+    return;
+  }
+  
+  try {
+    const token = localStorage.getItem('token');
+    const response = await fetch(`${API_BASE}/api/media/${currentMediaId}`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { 'Authorization': `Bearer ${token}` } : {})
+      },
+      body: JSON.stringify({
+        title,
+        description,
+        uploadDate
+      })
+    });
+    
+    if (response.status === 401 || response.status === 403) {
+      alert('Unauthorized. Please login as admin first.');
+      return;
+    }
+    
+    const result = await response.json();
+    if (result.success) {
+      // Update current media data
+      currentMediaData = result.data;
+      
+      // Update the display immediately
+      document.getElementById('detailDate').textContent = fmtDate(result.data.uploadDate || result.data.createdAt);
+      render(result.data);
+      
+      // Hide edit form
+      hideEditForm();
+      
+      // Show success message
+      const statusEl = document.getElementById('editStatus');
+      statusEl.style.color = '#28a745';
+      statusEl.textContent = 'Media item updated successfully';
+      setTimeout(() => statusEl.textContent = '', 3000);
+    } else {
+      const statusEl = document.getElementById('editStatus');
+      statusEl.style.color = '#dc3545';
+      statusEl.textContent = 'Failed to update: ' + (result.message || 'Unknown error');
+    }
+  } catch (error) {
+    console.error('Update media item error:', error);
+    const statusEl = document.getElementById('editStatus');
+    statusEl.style.color = '#dc3545';
+    statusEl.textContent = 'Failed to update media item. Please try again.';
+  }
+}
+
+// Add event listeners
+document.addEventListener('DOMContentLoaded', () => {
+  // Edit button
+  document.getElementById('editBtn').addEventListener('click', showEditForm);
+  
+  // Create new button
+  document.getElementById('createNewBtn').addEventListener('click', () => {
+    window.location.href = 'media-gallery.html';
+  });
+  
+  // Delete media item button
+  document.getElementById('deleteMediaBtn').addEventListener('click', deleteMediaItem);
+  
+  // Cancel edit button
+  document.getElementById('cancelEditBtn').addEventListener('click', hideEditForm);
+  
+  // Save edit form
+  document.getElementById('mediaEditForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    saveMediaChanges();
+  });
+});
+
+loadDetail();
+</script>
+</body>
+</html>

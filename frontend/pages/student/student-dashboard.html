@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bubby — Student Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../../assets/css/student-dashboard.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- Left side with logo and brand -->
+      <div class="header-left">
+        <div class="brand" aria-label="Bubby brand">
+          <a href="../../index.html" class="logo" title="Bubbly Home">
+            <img src="../../../Images/Bubbly copy.png" alt="Bubbly logo" class="logo-img" />
+          </a>
+          <div class="brand-text">
+            <h1 class="brand-title">Bubbly</h1>
+            <span class="brand-subtitle">Kids Learning</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center navigation -->
+      <nav class="main-nav">
+        <a href="#" class="nav-link active">Home</a>
+        <a href="#" class="nav-link">Academic Activity</a>
+        <a href="#" class="nav-link">Finance</a>
+      </nav>
+
+      <!-- Right side actions -->
+      <div class="header-actions">
+        <div class="search-container">
+          <i class="fas fa-search"></i>
+          <input type="text" placeholder="Search here..." aria-label="Search" id="globalSearch">
+        </div>
+        <button class="icon-btn" title="Notifications"><i class="fas fa-bell"></i></button>
+        <div class="profile-pop" onclick="window.location.href='student-profile-improved.html'" title="Edit Profile">
+          <img id="profileAvatar" src="https://via.placeholder.com/40x40/cccccc/ffffff?text=%F0%9F%91%A4" alt="avatar">
+          <div class="profile-name" id="userName">Student</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard-main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="decorative-elements">
+        <div class="quote-bubble">"”</div>
+        <div class="bird-icon"><i class="fas fa-dove"></i></div>
+        <div class="leaf-decoration">🍃</div>
+      </div>
+      <div class="hero-content">
+        <div class="hero-text">
+          <h1>The Best Place TO<br><span>Learn And Play</span> For Kids</h1>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+        </div>
+        <div class="hero-illustration">
+          <div class="illustration-round">
+            <img id="heroKid" src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=300&h=300&fit=crop&crop=face&auto=format&q=80" alt="kid">
+            <div class="floating-icons">
+              <div class="icon-bubble math">📐</div>
+              <div class="icon-bubble art">🎨</div>
+              <div class="icon-bubble music">🎵</div>
+              <div class="icon-bubble book">📚</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-Grid Dashboard Layout -->
+    <div class="dashboard-container">
+
+      <!-- GRID 1: Top Navigation / Page Sections -->
+      <section class="grid-1 top-navigation-section kids" aria-label="Quick access for kids">
+        <div class="qa-header redesigned">
+          <div class="qa-header-left">
+            <h2 class="qa-title">Quick Access</h2>
+          </div>
+        </div>
+        <div class="quick-access-panel" id="quickAccessPanel">
+          <div class="qa-item active" data-section="academic" onclick="navigateToSection('academic')">
+            <div class="qa-icon"><i class="fas fa-graduation-cap"></i></div>
+            <div class="qa-text">
+              <h3>Academic Activity</h3>
+              <p>Track progress & assignments</p>
+            </div>
+            <div class="qa-accent"></div>
+          </div>
+          <div class="qa-item" data-section="finance" onclick="navigateToSection('finance')">
+            <div class="qa-icon"><i class="fas fa-chart-line"></i></div>
+            <div class="qa-text">
+              <h3>Finance</h3>
+              <p>Budget & expense tracking</p>
+            </div>
+            <div class="qa-accent"></div>
+          </div>
+          <div class="qa-item" data-section="attendance" onclick="navigateToSection('attendance')">
+            <div class="qa-icon"><i class="fas fa-calendar-check"></i></div>
+            <div class="qa-text">
+              <h3>Attendance</h3>
+              <p>Daily attendance records</p>
+            </div>
+            <div class="qa-accent"></div>
+          </div>
+            <div class="qa-item" data-section="messages" onclick="navigateToSection('messages')">
+            <div class="qa-icon"><i class="fas fa-envelope"></i></div>
+            <div class="qa-text">
+              <h3>Message Box</h3>
+              <p>Communications & alerts</p>
+            </div>
+            <div class="qa-accent"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GRID 2: Top Grid Section (Parallel Widgets) -->
+      <section class="grid-2 widgets-section">
+        <div class="widgets-container">
+          
+          <!-- Column 1: Attendance -->
+            
+            <!-- Attendance Widget -->
+            <div class="widget attendance-widget" id="attendance" data-aos="fade-up" data-aos-delay="50">
+              <div class="widget-header">
+                <div class="header-content">
+                  <h3><i class="fas fa-user-check"></i> Year Kids Attendance</h3>
+                  <span class="widget-subtitle">Annual Performance</span>
+                </div>
+                <div class="widget-controls">
+                  <select class="period-selector">
+                    <option value="year">This Year</option>
+                    <option value="semester">This Semester</option>
+                    <option value="month">This Month</option>
+                  </select>
+                </div>
+              </div>
+              
+              <div class="widget-content">
+                <div class="attendance-content">
+                  <!-- Semicircle Progress Chart -->
+                  <div class="attendance-chart-container">
+                    <div class="semicircle-chart">
+                      <div class="semicircle-bg">
+                        <div class="semicircle-progress animate"></div>
+                        <div class="semicircle-inner"></div>
+                      </div>
+                      <div class="attendance-percentage">85%</div>
+                    </div>
+                  </div>
+                  
+                  <!-- Attendance Breakdown List -->
+                  <div class="attendance-breakdown-list">
+                    <div class="breakdown-item">
+                      <div class="item-label">Total Days</div>
+                      <div class="item-bar">
+                        <div class="bar-fill total-bar"></div>
+                      </div>
+                    </div>
+                    
+                    <div class="breakdown-item">
+                      <div class="item-label">Present Dates</div>
+                      <div class="item-bar">
+                        <div class="bar-fill present-bar"></div>
+                      </div>
+                    </div>
+                    
+                    <div class="breakdown-item">
+                      <div class="item-label">Absent Dates</div>
+                      <div class="item-bar">
+                        <div class="bar-fill absent-bar"></div>
+                      </div>
+                    </div>
+                    
+                    <div class="breakdown-item">
+                      <div class="item-label">Leave Dates</div>
+                      <div class="item-bar">
+                        <div class="bar-fill leave-bar"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Lesson Plan moved to later section -->
+
+
+          <!-- Column 2: Finance Widget -->
+          <div class="widget finance-widget compact-finance" id="finance" data-aos="fade-up" data-aos-delay="100">
+            <div class="widget-header">
+              <div class="header-content">
+                <h3><i class="fas fa-piggy-bank"></i> Finance</h3>
+                <span class="widget-subtitle">Monthly Overview</span>
+              </div>
+              <div class="widget-controls">
+                <select class="period-selector">
+                  <option value="month">This Month</option>
+                  <option value="quarter">This Quarter</option>
+                  <option value="year">This Year</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="widget-content">
+              <div class="finance-content">
+                <!-- Semicircle Progress Chart -->
+                <div class="finance-chart-container">
+                  <div class="semicircle-chart">
+                    <div class="semicircle-bg">
+                      <div class="semicircle-progress animate"></div>
+                      <div class="semicircle-inner"></div>
+                    </div>
+                    <div class="finance-percentage">85%</div>
+                  </div>
+                </div>
+                
+                <!-- Finance Stats Cards -->
+                <div class="finance-stats-cards">
+                  <div class="finance-stat-card paid">
+                    <div class="stat-label">Paid</div>
+                    <div class="stat-amount">Rs. 200,000</div>
+                  </div>
+                  <div class="finance-stat-card pending">
+                    <div class="stat-label">Pending</div>
+                    <div class="stat-amount">Rs. 340,000</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 3: Today's Meal as a Widget -->
+          <div class="widget meal-widget-panel" data-aos="fade-up" data-aos-delay="150">
+            <div class="widget-header">
+              <div class="header-content">
+                <h3><i class="fas fa-utensils"></i> Today's Meal</h3>
+              </div>
+            </div>
+            <div class="widget-content">
+              <div class="meal-cards">
+                <div class="meal-card breakfast-card">
+                  <div class="meal-icon">
+                    <i class="fas fa-bread-slice"></i>
+                  </div>
+                  <div class="meal-title">Breakfast</div>
+                  <ul class="meal-items">
+                    <li>Bread</li>
+                    <li>Daal</li>
+                    <li>Curry</li>
+                  </ul>
+                </div>
+                
+                <div class="meal-card snacks-card">
+                  <div class="meal-icon">
+                    <i class="fas fa-coffee"></i>
+                  </div>
+                  <div class="meal-title">Snacks</div>
+                  <ul class="meal-items">
+                    <li>Bread</li>
+                    <li>Daal</li>
+                    <li>Curry</li>
+                  </ul>
+                </div>
+                
+                <div class="meal-card lunch-card">
+                  <div class="meal-icon">
+                    <i class="fas fa-utensils"></i>
+                  </div>
+                  <div class="meal-title">Lunch</div>
+                  <ul class="meal-items">
+                    <li>Bread</li>
+                    <li>Daal</li>
+                    <li>Curry</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 3: Empty for now -->
+
+        </div>
+      </section>
+
+      
+
+      <!-- GRID 3: Calendar & Upcoming Events -->
+      <section class="grid-3 calendar-events-section">
+        <div class="calendar-events-container">
+          
+          
+          <!-- Lesson Plan (occupies last two grids) -->
+          <div class="widget lesson-plan-widget" id="academic" data-aos="fade-up" data-aos-delay="150">
+            <div class="widget-header">
+              <div class="header-content">
+                <h3><i class="fas fa-calendar-alt"></i> Lesson Plan</h3>
+                <span class="widget-subtitle">Today's Schedule</span>
+              </div>
+              <div class="day-selector">
+                <select class="day-dropdown">
+                  <option value="today">Today</option>
+                  <option value="tomorrow">Tomorrow</option>
+                  <option value="monday">Monday</option>
+                  <option value="tuesday">Tuesday</option>
+                  <option value="wednesday">Wednesday</option>
+                  <option value="thursday">Thursday</option>
+                  <option value="friday">Friday</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="widget-content">
+              <div class="timetable-container">
+                <div class="time-slot current-slot">
+                  <div class="time-info">
+                    <div class="time">9:00 AM</div>
+                    <div class="duration">45 min</div>
+                  </div>
+                  <div class="subject-info">
+                    <div class="subject-icon math-subject"><i class="fas fa-calculator"></i></div>
+                    <div class="subject-details">
+                      <h4>Mathematics</h4>
+                      <p>Algebra - Linear Equations</p>
+                      <span class="room">Room 205</span>
+                    </div>
+                  </div>
+                  <div class="status-indicator current">
+                    <i class="fas fa-play"></i>
+                  </div>
+                </div>
+
+                <div class="time-slot">
+                  <div class="time-info">
+                    <div class="time">10:00 AM</div>
+                    <div class="duration">45 min</div>
+                  </div>
+                  <div class="subject-info">
+                    <div class="subject-icon science-subject"><i class="fas fa-flask"></i></div>
+                    <div class="subject-details">
+                      <h4>Science</h4>
+                      <p>Chemistry - Chemical Bonds</p>
+                      <span class="room">Lab 101</span>
+                    </div>
+                  </div>
+                  <div class="status-indicator upcoming">
+                    <i class="fas fa-clock"></i>
+                  </div>
+                </div>
+
+                <div class="time-slot">
+                  <div class="time-info">
+                    <div class="time">11:00 AM</div>
+                    <div class="duration">15 min</div>
+                  </div>
+                  <div class="subject-info">
+                    <div class="subject-icon break-subject"><i class="fas fa-coffee"></i></div>
+                    <div class="subject-details">
+                      <h4>Break Time</h4>
+                      <p>Recess & Snacks</p>
+                      <span class="room">Cafeteria</span>
+                    </div>
+                  </div>
+                  <div class="status-indicator break">
+                    <i class="fas fa-pause"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Calendar (moved to bottom) -->
+          <div class="calendar-widget">
+            <div class="calendar-header">
+              <h3><i class="fas fa-calendar-alt"></i> Calendar</h3>
+              <div class="calendar-nav">
+                <button class="nav-btn prev-month"><i class="fas fa-chevron-left"></i></button>
+                <span class="current-month">October 2025</span>
+                <button class="nav-btn next-month"><i class="fas fa-chevron-right"></i></button>
+              </div>
+            </div>
+            
+            <div class="calendar-grid">
+              <div class="calendar-days">
+                <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+              </div>
+              <div class="calendar-dates">
+                <div class="calendar-date">29</div>
+                <div class="calendar-date">30</div>
+                <div class="calendar-date">1</div>
+                <div class="calendar-date">2</div>
+                <div class="calendar-date">3</div>
+                <div class="calendar-date">4</div>
+                <div class="calendar-date">5</div>
+                <div class="calendar-date">6</div>
+                <div class="calendar-date">7</div>
+                <div class="calendar-date">8</div>
+                <div class="calendar-date">9</div>
+                <div class="calendar-date">10</div>
+                <div class="calendar-date">11</div>
+                <div class="calendar-date">12</div>
+                <div class="calendar-date">13</div>
+                <div class="calendar-date current">14</div>
+                <div class="calendar-date event" data-event="science-fair">15</div>
+                <div class="calendar-date">16</div>
+                <div class="calendar-date">17</div>
+                <div class="calendar-date">18</div>
+                <div class="calendar-date">19</div>
+                <div class="calendar-date event" data-event="parent-meeting">20</div>
+                <div class="calendar-date">21</div>
+                <div class="calendar-date">22</div>
+                <div class="calendar-date">23</div>
+                <div class="calendar-date">24</div>
+                <div class="calendar-date event" data-event="sports-day">25</div>
+                <div class="calendar-date">26</div>
+                <div class="calendar-date">27</div>
+                <div class="calendar-date">28</div>
+                <div class="calendar-date">29</div>
+                <div class="calendar-date">30</div>
+                <div class="calendar-date">31</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- GRID 3B: Upcoming Events (below Calendar & Lesson Plan) -->
+      <section class="grid-3 upcoming-events-section">
+  <div class="events-widget" id="messages" data-aos="fade-up" data-aos-delay="100">
+          <div class="events-header">
+            <h3><i class="fas fa-star"></i> Upcoming Events</h3>
+            <button class="add-event-btn"><i class="fas fa-plus"></i> Add Event</button>
+          </div>
+
+          <div class="events-list">
+            <div class="event-item clickable" onclick="viewEventDetails('science-fair')" data-event="science-fair">
+              <div class="event-date">
+                <span class="day">15</span>
+                <span class="month">Oct</span>
+              </div>
+              <div class="event-content">
+                <h4>Science Fair 2025</h4>
+                <p>Annual science exhibition and competition</p>
+                <div class="event-meta">
+                  <span><i class="fas fa-clock"></i> 10:00 AM</span>
+                  <span><i class="fas fa-map-marker-alt"></i> Main Hall</span>
+                </div>
+              </div>
+              <div class="event-actions">
+                <button class="rsvp-btn" onclick="rsvpEvent('science-fair', event)">RSVP</button>
+              </div>
+            </div>
+
+            <div class="event-item clickable" onclick="viewEventDetails('parent-meeting')" data-event="parent-meeting">
+              <div class="event-date">
+                <span class="day">20</span>
+                <span class="month">Oct</span>
+              </div>
+              <div class="event-content">
+                <h4>Parent-Teacher Meeting</h4>
+                <p>Monthly conference with teachers</p>
+                <div class="event-meta">
+                  <span><i class="fas fa-clock"></i> 2:00 PM</span>
+                  <span><i class="fas fa-map-marker-alt"></i> Classroom 5A</span>
+                </div>
+              </div>
+              <div class="event-actions">
+                <button class="rsvp-btn confirmed" onclick="rsvpEvent('parent-meeting', event)">Confirmed</button>
+              </div>
+            </div>
+
+            <div class="event-item clickable" onclick="viewEventDetails('sports-day')" data-event="sports-day">
+              <div class="event-date">
+                <span class="day">25</span>
+                <span class="month">Oct</span>
+              </div>
+              <div class="event-content">
+                <h4>Annual Sports Day</h4>
+                <p>Inter-class sports competition</p>
+                <div class="event-meta">
+                  <span><i class="fas fa-clock"></i> 9:00 AM</span>
+                  <span><i class="fas fa-map-marker-alt"></i> Sports Ground</span>
+                </div>
+              </div>
+              <div class="event-actions">
+                <button class="rsvp-btn" onclick="rsvpEvent('sports-day', event)">RSVP</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GRID 4: Gallery Section -->
+      <section class="grid-4 gallery-section">
+        <div class="gallery-header">
+          <h3><i class="fas fa-images"></i> Gallery & Media</h3>
+          <div class="gallery-controls">
+            <div class="filter-tabs">
+              <button class="filter-tab active" data-filter="all">All</button>
+              <button class="filter-tab" data-filter="academic">Academic</button>
+              <button class="filter-tab" data-filter="sports">Sports</button>
+              <button class="filter-tab" data-filter="events">Events</button>
+            </div>
+            <div class="view-controls">
+              <button class="view-control active" data-view="grid" title="Grid View"><i class="fas fa-th"></i></button>
+              <button class="view-control" data-view="carousel" title="Carousel View"><i class="fas fa-images"></i></button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="gallery-grid">
+          <div class="gallery-item featured" data-category="academic">
+            <img src="../../../Images/1.png" alt="Math Competition" onerror="this.style.background='linear-gradient(135deg, #667eea 0%, #764ba2 100%)';">
+            <div class="gallery-overlay">
+              <div class="overlay-content">
+                <h4>Math Competition 2025</h4>
+                <p>Inter-school mathematics olympiad</p>
+                <span class="date">Oct 10, 2025</span>
+              </div>
+              <div class="overlay-actions">
+                <button class="action-btn" title="View"><i class="fas fa-eye"></i></button>
+                <button class="action-btn" title="Download"><i class="fas fa-download"></i></button>
+                <button class="action-btn" title="Share"><i class="fas fa-share"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="sports">
+            <img src="../../../Images/2.png" alt="Basketball Game" onerror="this.style.background='linear-gradient(135deg, #f093fb 0%, #f5576c 100%)';">
+            <div class="gallery-overlay">
+              <div class="overlay-content">
+                <h4>Basketball Championship</h4>
+                <span class="date">Oct 8, 2025</span>
+              </div>
+              <div class="overlay-actions">
+                <button class="action-btn" title="View"><i class="fas fa-eye"></i></button>
+                <button class="action-btn" title="Download"><i class="fas fa-download"></i></button>
+                <button class="action-btn" title="Share"><i class="fas fa-share"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="events">
+            <img src="../../../Images/3.png" alt="Cultural Event" onerror="this.style.background='linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)';">
+            <div class="gallery-overlay">
+              <div class="overlay-content">
+                <h4>Cultural Festival</h4>
+                <span class="date">Oct 5, 2025</span>
+              </div>
+              <div class="overlay-actions">
+                <button class="action-btn" title="View"><i class="fas fa-eye"></i></button>
+                <button class="action-btn" title="Download"><i class="fas fa-download"></i></button>
+                <button class="action-btn" title="Share"><i class="fas fa-share"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="academic">
+            <img src="../../../Images/4.png" alt="Art Exhibition" onerror="this.style.background='linear-gradient(135deg, #fa709a 0%, #fee140 100%)';">
+            <div class="gallery-overlay">
+              <div class="overlay-content">
+                <h4>Art Exhibition</h4>
+                <span class="date">Oct 3, 2025</span>
+              </div>
+              <div class="overlay-actions">
+                <button class="action-btn" title="View"><i class="fas fa-eye"></i></button>
+                <button class="action-btn" title="Download"><i class="fas fa-download"></i></button>
+                <button class="action-btn" title="Share"><i class="fas fa-share"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="gallery-item wide" data-category="events">
+            <img src="../../../Images/5.png" alt="Library Session" onerror="this.style.background='linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)';">
+            <div class="gallery-overlay">
+              <div class="overlay-content">
+                <h4>Library Reading Session</h4>
+                <p>Daily reading and learning activity</p>
+                <span class="date">Oct 12, 2025</span>
+              </div>
+              <div class="overlay-actions">
+                <button class="action-btn" title="View"><i class="fas fa-eye"></i></button>
+                <button class="action-btn" title="Download"><i class="fas fa-download"></i></button>
+                <button class="action-btn" title="Share"><i class="fas fa-share"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="gallery-item upload-item">
+            <div class="upload-content">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <h4>Upload Media</h4>
+              <p>Drag & drop or click to browse</p>
+            </div>
+            <input type="file" class="file-input" accept="image/*,video/*" multiple>
+          </div>
+        </div>
+        <div class="gallery-view-more">
+          <a href="#" title="View More">View More</a>
+        </div>
+      </section>
+
+      <!-- Gallery & Media (redesigned, matches teacher) -->
+      <section class="media-gallery" aria-label="Gallery and Media">
+        <h3 class="gallery-title"><i class="far fa-images"></i> Gallery & Media</h3>
+        <div class="media-grid">
+          <!-- Feature item (large) -->
+          <figure class="media-item feature with-bg area-feature">
+            <div class="circle-mask">
+              <img src="../../../Images/1.png" alt="Kids playing" loading="lazy" />
+            </div>
+          </figure>
+
+          <!-- Small squares stacked -->
+          <figure class="media-item square with-bg area-stack1">
+            <div class="circle-mask">
+              <img src="../../../Images/2.png" alt="Kids learning" loading="lazy" />
+            </div>
+          </figure>
+          <figure class="media-item square with-bg area-stack2">
+            <div class="circle-mask">
+              <img src="../../../Images/3.png" alt="Kids activities" loading="lazy" />
+            </div>
+          </figure>
+
+          <!-- Singles -->
+          <figure class="media-item square with-bg area-single3">
+            <div class="circle-mask">
+              <img src="../../../Images/5.png" alt="Creative art" loading="lazy" />
+            </div>
+          </figure>
+          <figure class="media-item square with-bg area-single4">
+            <div class="circle-mask">
+              <img src="../../../Images/4.png" alt="Teacher with students" loading="lazy" />
+            </div>
+          </figure>
+
+          <!-- Upload tile -->
+          <div class="media-item upload-tile area-upload">
+            <input type="file" id="studentGalleryUpload" accept="image/*" hidden>
+            <label for="studentGalleryUpload" class="upload-content">
+              <i class="fas fa-cloud-upload-alt" aria-hidden="true"></i>
+              <strong>Upload Media</strong>
+              <span>Drag & drop or click to</span>
+              <span>browse files</span>
+            </label>
+          </div>
+        </div>
+        <div class="gallery-actions">
+          <a href="#" class="view-more">View More</a>
+        </div>
+      </section>
+
+    </div>
+    </main>
+
+    <!-- GRID 5: Footer -->
+    <footer class="grid-5 main-footer">
+      <div class="footer-content">
+        <div class="footer-section brand-section">
+          <div class="footer-brand">
+            <img src="../../../Images/Bubbly copy.png" alt="Bubbly Logo" class="footer-logo">
+            <div class="brand-text">
+              <h4>Bubbly</h4>
+              <p>Kids Learning Platform</p>
+            </div>
+          </div>
+          <p class="footer-description">Empowering children through innovative learning experiences and comprehensive educational management.</p>
+        </div>
+
+        <div class="footer-section links-section">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#academic"><i class="fas fa-graduation-cap"></i> Academic Activity</a></li>
+            <li><a href="#finance"><i class="fas fa-chart-line"></i> Finance</a></li>
+            <li><a href="#attendance"><i class="fas fa-calendar-check"></i> Attendance</a></li>
+            <li><a href="#messages"><i class="fas fa-envelope"></i> Messages</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section contact-section">
+          <h4>Contact Info</h4>
+          <div class="contact-info">
+            <div class="contact-item">
+              <i class="fas fa-envelope"></i>
+              <span>info@bubbly.edu</span>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-phone"></i>
+              <span>+1 (555) 123-4567</span>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>123 Education Street, Learning City</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-section social-section">
+          <h4>Connect With Us</h4>
+          <div class="social-links">
+            <a href="#" class="social-link facebook" title="Facebook">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="#" class="social-link twitter" title="Twitter">
+              <i class="fab fa-twitter"></i>
+            </a>
+            <a href="#" class="social-link instagram" title="Instagram">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="#" class="social-link linkedin" title="LinkedIn">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-bottom-content">
+          <p>&copy; 2025 Bubbly Learning Platform. All rights reserved.</p>
+          <div class="footer-bottom-links">
+            <a href="#privacy">Privacy Policy</a>
+            <a href="#terms">Terms of Service</a>
+            <a href="#support">Support</a>
+          </div>
+          <p class="timestamp">Last updated: October 14, 2025 - 2:30 PM</p>
+        </div>
+      </div>
+    </footer>
+
+  <script src="../../assets/js/config.js"></script>
+  <script src="../../assets/js/student-dashboard.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+</body>
+</html>

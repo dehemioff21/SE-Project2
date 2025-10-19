@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard - Bubby</title>
+    <link rel="stylesheet" href="../../assets/css/teacher-dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="site-header">
+        <div class="header-inner">
+            <!-- Left side with logo and brand -->
+            <div class="header-left">
+                <div class="brand" aria-label="Bubbly brand">
+                    <a href="../../index.html" class="logo" title="Bubbly Home">
+                        <img src="../../../Images/Bubbly copy.png" alt="Bubbly logo" class="logo-img" />
+                    </a>
+                    <div class="brand-text">
+                        <h1 class="brand-title">Bubbly</h1>
+                        <span class="brand-subtitle">Kids Learning</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center navigation -->
+            <nav class="main-nav">
+                <a href="#" class="nav-link active">Home</a>
+                <a href="#" class="nav-link">Academic Activity</a>
+                <a href="#" class="nav-link">Attendance</a>
+            </nav>
+
+            <!-- Right side actions -->
+            <div class="header-actions">
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search here..." aria-label="Search" id="globalSearch">
+                </div>
+                <button class="icon-btn" title="Notifications"><i class="fas fa-bell"></i></button>
+                <div class="profile-pop" onclick="window.location.href='teacher-profile-improved.html'" title="Edit Profile">
+                    <!-- Use a local image as default to avoid network issues with external placeholders -->
+                    <img id="profileAvatar" src="../../../Images/logo.jpg" alt="avatar">
+                    <div class="profile-name" id="userName">Teacher</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard-main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="decorative-elements">
+        <div class="quote-bubble">"”</div>
+        <div class="bird-icon"><i class="fas fa-dove"></i></div>
+        <div class="leaf-decoration">🍃</div>
+      </div>
+      <div class="hero-content">
+        <div class="hero-text">
+          <h1>The Best Place TO<br><span>Learn And Play</span> For Kids</h1>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+        </div>
+        <div class="hero-illustration">
+          <div class="illustration-round">
+            <img id="heroKid" src="../../../Images/4.png" alt="kid">
+            <div class="floating-icons">
+              <div class="icon-bubble math">📐</div>
+              <div class="icon-bubble art">🎨</div>
+              <div class="icon-bubble music">🎵</div>
+              <div class="icon-bubble book">📚</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+                <!-- Quick Actions (Redesigned for Teachers) -->
+                        <section class="teacher-quick-access" aria-label="Quick Actions">
+                            <div class="tqa-header simple">
+                                <h2 class="tqa-title">Quick Actions</h2>
+                            </div>
+                            <div class="tqa-grid no-badges" role="list">
+                                <div class="tqa-card" role="button" tabindex="0" data-target="academic" aria-label="Academic Activities">
+                                    <div class="tqa-icon gradient-orange"><i class="fas fa-graduation-cap" aria-hidden="true"></i></div>
+                                    <div class="tqa-body">
+                                        <h3>Academic Activities</h3>
+                                        <p>Curriculum & tasks</p>
+                                    </div>
+                                    <div class="tqa-focus-ring"></div>
+                                </div>
+                                <div class="tqa-card" role="button" tabindex="0" data-target="student-attendance" aria-label="Student Attendance">
+                                    <div class="tqa-icon gradient-teal"><i class="fas fa-user-check" aria-hidden="true"></i></div>
+                                    <div class="tqa-body">
+                                        <h3>Student Attendance</h3>
+                                        <p>Mark today</p>
+                                    </div>
+                                    <div class="tqa-focus-ring"></div>
+                                </div>
+                                <div class="tqa-card" role="button" tabindex="0" data-target="lesson-plan" aria-label="Lesson Plan">
+                                    <div class="tqa-icon gradient-indigo"><i class="fas fa-clipboard-list" aria-hidden="true"></i></div>
+                                    <div class="tqa-body">
+                                        <h3>Lesson Plan</h3>
+                                        <p>Today's schedule</p>
+                                    </div>
+                                    <div class="tqa-focus-ring"></div>
+                                </div>
+                                <div class="tqa-card" role="button" tabindex="0" data-target="messages" aria-label="Messages">
+                                    <div class="tqa-icon gradient-rose"><i class="fas fa-comments" aria-hidden="true"></i></div>
+                                    <div class="tqa-body">
+                                        <h3>Messages</h3>
+                                        <p>Inbox</p>
+                                    </div>
+                                    <div class="tqa-focus-ring"></div>
+                                </div>
+                                <div class="tqa-card" role="button" tabindex="0" data-target="teacher-attendance" aria-label="Teacher Attendance">
+                                    <div class="tqa-icon gradient-amber"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i></div>
+                                    <div class="tqa-body">
+                                        <h3>Teacher Attendance</h3>
+                                        <p>Year summary</p>
+                                    </div>
+                                    <div class="tqa-focus-ring"></div>
+                                </div>
+                            </div>
+                        </section>
+
+            <!-- Top Overview Row: Total | Kids | Teacher | Meal -->
+            <section class="overview-row">
+                <!-- Col 1: Student totals (big total + boys/girls) -->
+                <div class="student-overview-card">
+                    <div class="total-tile">
+                        <div class="num">450</div>
+                        <div class="lbl">Total</div>
+                    </div>
+                    <div class="mini-tiles">
+                        <div class="mini boys">
+                            <div class="mini-num">230</div>
+                            <div class="mini-lbl">Boys</div>
+                        </div>
+                        <div class="mini girls">
+                            <div class="mini-num">220</div>
+                            <div class="mini-lbl">Girls</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Col 2: Today Kids Attendance -->
+                <section class="kids-attendance-card simple-card">
+                    <div class="kids-attendance-content">
+                        <div class="kids-attendance-ring">
+                            <h3>Today Kids Attendance</h3>
+                            <div class="progress-ring" style="--p:85">
+                                <span class="ring-text"><strong>85</strong><em>%</em></span>
+                            </div>
+                            <div class="ring-breakdown">
+                                <div class="breakdown-row"><span>Girls</span><span class="mini-bar"></span></div>
+                                <div class="breakdown-row"><span>Boys</span><span class="mini-bar"></span></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Col 3: Year Teacher Attendance -->
+                <section class="teacher-attendance-card simple-card">
+                    <h3>Year Teacher Attendance</h3>
+                    <div class="teacher-attendance-content">
+                        <div class="teacher-ring">
+                            <div class="progress-ring" style="--p:85">
+                                <span class="ring-text"><strong>85</strong><em>%</em></span>
+                            </div>
+                        </div>
+                        <div class="teacher-details">
+                            <div class="detail-row"><span>Total Days</span><div class="progress-bar mini"><span style="width:100%"></span></div></div>
+                            <div class="detail-row"><span>Present Dates</span><div class="progress-bar mini"><span style="width:85%"></span></div></div>
+                            <div class="detail-row"><span>Absent Dates</span><div class="progress-bar mini muted"><span style="width:35%"></span></div></div>
+                            <div class="detail-row"><span>Leave Dates</span><div class="progress-bar mini muted"><span style="width:25%"></span></div></div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Col 4: Today's Meal compact -->
+                <section class="meal-overview simple-card">
+                    <h3>Today's Meal</h3>
+                    <div class="pill-meals">
+                        <div class="pill">
+                            <i class="fas fa-mug-hot"></i>
+                            <div class="pill-body">
+                                <strong>Breakfast</strong>
+                                <span>Toast</span><span>Jam</span><span>Curry</span>
+                            </div>
+                        </div>
+                        <div class="pill">
+                            <i class="fas fa-apple-alt"></i>
+                            <div class="pill-body">
+                                <strong>Snacks</strong>
+                                <span>Apple</span><span>Biscuit</span><span>Curry</span>
+                            </div>
+                        </div>
+                        <div class="pill">
+                            <i class="fas fa-utensils"></i>
+                            <div class="pill-body">
+                                <strong>Lunch</strong>
+                                <span>Rice</span><span>Chicken</span><span>Curry</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </section>
+            
+            <!-- Calendar + Lesson Plan (redesigned) -->
+            <section class="calendar-lesson">
+                <!-- Left: Calendar -->
+                <div class="calendar-card">
+                    <div class="cal-header">
+                        <div class="cal-title"><i class="fas fa-calendar-alt"></i> Calendar</div>
+                        <div class="month-nav">
+                            <button class="nav-btn" aria-label="Previous month"><i class="fas fa-chevron-left"></i></button>
+                            <div class="month-label">October 2025</div>
+                            <button class="nav-btn" aria-label="Next month"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                    <div class="cal-weekdays">
+                        <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                    </div>
+                    <div class="cal-grid">
+                        <span class="day muted">29</span>
+                        <span class="day muted">30</span>
+                        <span class="day">1</span><span class="day">2</span><span class="day">3</span><span class="day">4</span><span class="day">5</span>
+                        <span class="day">6</span><span class="day">7</span><span class="day">8</span><span class="day">9</span><span class="day">10</span><span class="day">11</span><span class="day">12</span>
+                        <span class="day active">13</span><span class="day highlight">14</span><span class="day highlight">15</span><span class="day">16</span><span class="day">17</span><span class="day">18</span><span class="day">19</span>
+                        <span class="day event">20</span><span class="day">21</span><span class="day">22</span><span class="day">23</span><span class="day">24</span><span class="day event">25</span><span class="day">26</span>
+                        <span class="day">27</span><span class="day">28</span><span class="day">29</span><span class="day">30</span><span class="day muted">31</span><span class="day muted"></span><span class="day muted"></span>
+                    </div>
+                    <div class="legend">
+                        <span class="dot purple"></span> Today
+                        <span class="dot red"></span> Event
+                    </div>
+                </div>
+
+                <!-- Right: Lesson Plan -->
+                <div class="lesson-card">
+                    <div class="lesson-header">
+                        <div class="lh-left"><i class="fas fa-book-open"></i> Lesson Plan
+                            <div class="sub">Today's Schedule</div>
+                        </div>
+                        <div class="lh-right">
+                            <select class="day-select" aria-label="Select day">
+                                <option>Today</option>
+                                <option>Tomorrow</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="lesson-list pro">
+                        <!-- Row 1 -->
+                        <div class="lesson-row primary">
+                            <div class="time-col">
+                                <div class="time">9:00 AM</div>
+                                <div class="chip">45 min</div>
+                            </div>
+                            <div class="icon-col" aria-hidden="true"><span class="icon bg-soft-purple"><i class="fas fa-calculator"></i></span></div>
+                            <div class="content-col">
+                                <div class="title">Mathematics</div>
+                                <div class="sub">Algebra - Linear Equations</div>
+                                <div class="chips"><span class="pill">Room 205</span></div>
+                            </div>
+                            <div class="end-col">
+                                <button class="round-btn success" title="Start"><i class="fas fa-play"></i></button>
+                            </div>
+                        </div>
+                        <!-- Row 2 -->
+                        <div class="lesson-row">
+                            <div class="time-col">
+                                <div class="time">10:00 AM</div>
+                                <div class="chip">45 min</div>
+                            </div>
+                            <div class="icon-col" aria-hidden="true"><span class="icon bg-soft-green"><i class="fas fa-vial"></i></span></div>
+                            <div class="content-col">
+                                <div class="title">Science</div>
+                                <div class="sub">Chemistry - Chemical Bonds</div>
+                                <div class="chips"><span class="pill">Lab 101</span></div>
+                            </div>
+                            <div class="end-col">
+                                <button class="round-btn muted" title="Pending"><i class="fas fa-clock"></i></button>
+                            </div>
+                        </div>
+                        <!-- Row 3 -->
+                        <div class="lesson-row">
+                            <div class="time-col">
+                                <div class="time">11:00 AM</div>
+                                <div class="chip">15 min</div>
+                            </div>
+                            <div class="icon-col" aria-hidden="true"><span class="icon bg-soft-amber"><i class="fas fa-mug-hot"></i></span></div>
+                            <div class="content-col">
+                                <div class="title">Break Time</div>
+                                <div class="sub">Recess & Snacks</div>
+                                <div class="chips"><span class="pill neutral">Cafeteria</span></div>
+                            </div>
+                            <div class="end-col">
+                                <button class="round-btn warn" title="Paused"><i class="fas fa-pause"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Upcoming Events (redesigned) -->
+            <section class="upcoming-events">
+                <div class="events-header">
+                    <div class="events-title"><i class="fas fa-star"></i> Upcoming Events</div>
+                    <button class="add-event-btn"><i class="fas fa-plus"></i> Add Event</button>
+                </div>
+                <div class="events-list">
+                    <!-- Event 1 -->
+                    <article class="event-row">
+                        <div class="date-badge">
+                            <div class="day">15</div>
+                            <div class="mon">OCT</div>
+                        </div>
+                        <div class="event-body">
+                            <h4>Science Fair 2025</h4>
+                            <p>Annual science exhibition and competition</p>
+                            <div class="meta">
+                                <span><i class="far fa-clock"></i> 10:00 AM</span>
+                                <span><i class="fas fa-map-marker-alt"></i> Main Hall</span>
+                            </div>
+                        </div>
+                        <div class="event-actions">
+                            <span class="pill action blue">RSVP</span>
+                        </div>
+                    </article>
+
+                    <!-- Event 2 -->
+                    <article class="event-row">
+                        <div class="date-badge">
+                            <div class="day">20</div>
+                            <div class="mon">OCT</div>
+                        </div>
+                        <div class="event-body">
+                            <h4>Parent-Teacher Meeting</h4>
+                            <p>Monthly conference with teachers</p>
+                            <div class="meta">
+                                <span><i class="far fa-clock"></i> 2:00 PM</span>
+                                <span><i class="fas fa-map-marker-alt"></i> Classroom 5A</span>
+                            </div>
+                        </div>
+                        <div class="event-actions">
+                            <span class="pill action green">Confirmed</span>
+                        </div>
+                    </article>
+
+                    <!-- Event 3 -->
+                    <article class="event-row">
+                        <div class="date-badge">
+                            <div class="day">25</div>
+                            <div class="mon">OCT</div>
+                        </div>
+                        <div class="event-body">
+                            <h4>Annual Sports Day</h4>
+                            <p>Inter-class sports competition</p>
+                            <div class="meta">
+                                <span><i class="far fa-clock"></i> 9:00 AM</span>
+                                <span><i class="fas fa-map-marker-alt"></i> Sports Ground</span>
+                            </div>
+                        </div>
+                        <div class="event-actions">
+                            <span class="pill action blue">RSVP</span>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Gallery & Media (redesigned) -->
+            <section class="media-gallery" aria-label="Gallery and Media">
+                <h3 class="gallery-title"><i class="far fa-images"></i> Gallery & Media</h3>
+                <div class="media-grid">
+                    <!-- Feature item (large) -->
+                    <figure class="media-item feature with-bg area-feature">
+                        <div class="circle-mask">
+                            <img src="../../../Images/1.png" alt="Kids playing" loading="lazy" />
+                        </div>
+                    </figure>
+
+                    <!-- Small squares -->
+                    <figure class="media-item square with-bg area-stack1">
+                        <div class="circle-mask">
+                            <img src="../../../Images/2.png" alt="Kids learning" loading="lazy" />
+                        </div>
+                    </figure>
+                    <figure class="media-item square with-bg area-stack2">
+                        <div class="circle-mask">
+                            <img src="../../../Images/3.png" alt="Kids activities" loading="lazy" />
+                        </div>
+                    </figure>
+                    <figure class="media-item square with-bg area-single3">
+                        <div class="circle-mask">
+                            <img src="../../../Images/5.png" alt="Creative art" loading="lazy" />
+                        </div>
+                    </figure>
+                    <figure class="media-item square with-bg area-single4">
+                        <div class="circle-mask">
+                            <img src="../../../Images/4.png" alt="Teacher with students" loading="lazy" />
+                        </div>
+                    </figure>
+
+                    <!-- Upload tile -->
+                    <div class="media-item upload-tile area-upload">
+                        <input type="file" id="galleryUpload" accept="image/*" hidden>
+                        <label for="galleryUpload" class="upload-content">
+                            <i class="fas fa-cloud-upload-alt" aria-hidden="true"></i>
+                            <strong>Upload Media</strong>
+                            <span>Drag & drop or click to</span>
+                            <span>browse files</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="gallery-actions">
+                    <a href="#" class="view-more">View More</a>
+                </div>
+            </section>
+
+            <!-- Footer (moved below Gallery) -->
+            <footer class="footer">
+                <p>July 28, 2025 - 12:48</p>
+                <p>bubby.lk</p>
+            </footer>
+            
+        </main>
+        
+        <!-- Scripts -->
+        <script src="../../assets/js/config.js"></script>
+        <script src="../../assets/js/teacher-dashboard.js"></script>
+    </body>
+</html>

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bubby — Edit Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../assets/css/student-profile-edit.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="brand" aria-label="Bubby brand">
+                <a href="index.html" class="logo" title="Bubby Home">
+                    <img src="../Images/Bubbly copy.png" alt="Bubby logo" class="logo-img" />
+                </a>
+            </div>
+            <nav class="main-nav">
+                <a href="student-dashboard.html" class="nav-link">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </a>
+            </nav>
+            <div class="header-actions">
+                <button class="icon-btn" title="Notifications"><i class="fas fa-bell"></i></button>
+                <div class="profile-pop">
+                    <img id="headerAvatar" src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?w=40&h=40&fit=crop&auto=format&q=80" alt="avatar">
+                    <div class="profile-name" id="headerUserName">Student Name</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="profile-edit-main">
+        <div class="container">
+            <div class="page-header">
+                <h1><i class="fas fa-user-edit"></i> Edit Profile</h1>
+                <p>Update your personal information and parent details</p>
+            </div>
+
+            <!-- Admin Data Indicator -->
+            <div class="admin-data-indicator" id="adminDataIndicator" style="display: none;">
+                <div class="indicator-content">
+                    <i class="fas fa-user-shield"></i>
+                    <span>Your profile information below was initially registered by the administrator. You can now edit and update these details.</span>
+                </div>
+            </div>
+
+            <form id="profileEditForm" class="profile-form">
+                <!-- Profile Picture Section -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-camera"></i> Profile Picture</h3>
+                    </div>
+                    <div class="profile-picture-section">
+                        <div class="current-avatar">
+                            <img id="currentAvatar" src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?w=100&h=100&fit=crop&auto=format&q=80" alt="Current Avatar">
+                            <div class="avatar-overlay">
+                                <i class="fas fa-camera"></i>
+                            </div>
+                        </div>
+                        <div class="upload-controls">
+                            <input type="file" id="avatarUpload" accept="image/*" style="display: none;">
+                            <button type="button" class="btn-secondary" onclick="document.getElementById('avatarUpload').click();">
+                                <i class="fas fa-upload"></i> Choose New Picture
+                            </button>
+                            <button type="button" class="btn-outline" id="removeAvatar">
+                                <i class="fas fa-trash"></i> Remove Picture
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Personal Information Section -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-user"></i> Personal Information</h3>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name *</label>
+                            <input type="text" id="firstName" name="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name *</label>
+                            <input type="text" id="lastName" name="lastName" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nickname">Nickname</label>
+                            <input type="text" id="nickname" name="nickname" placeholder="Optional nickname">
+                        </div>
+                        <div class="form-group">
+                            <label for="dateOfBirth">Date of Birth</label>
+                            <input type="date" id="dateOfBirth" name="dateOfBirth">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="gender">Gender</label>
+                            <select id="gender" name="gender">
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="phoneNumber">Phone Number</label>
+                            <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="+94 XX XXX XXXX">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mother's Details Section -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-female"></i> Mother's Details</h3>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="motherFullName">Full Name *</label>
+                            <input type="text" id="motherFullName" name="motherFullName" placeholder="Mother's full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="motherInitials">Name with Initials *</label>
+                            <input type="text" id="motherInitials" name="motherInitials" placeholder="Name with initials" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="motherAddress">Home Address</label>
+                            <input type="text" id="motherAddress" name="motherAddress" placeholder="Mother's home address">
+                        </div>
+                        <div class="form-group">
+                            <label for="motherEmail">Email *</label>
+                            <input type="email" id="motherEmail" name="motherEmail" placeholder="mother@email.com" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="motherPhone">Phone *</label>
+                            <input type="tel" id="motherPhone" name="motherPhone" placeholder="+94 XX XXX XXXX" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="motherWorkPlace">Work Place *</label>
+                            <input type="text" id="motherWorkPlace" name="motherWorkPlace" placeholder="Mother's workplace" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Father's Details Section -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-male"></i> Father's Details</h3>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fatherFullName">Full Name *</label>
+                            <input type="text" id="fatherFullName" name="fatherFullName" placeholder="Father's full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="fatherInitials">Name with Initials *</label>
+                            <input type="text" id="fatherInitials" name="fatherInitials" placeholder="Name with initials" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fatherAddress">Home Address</label>
+                            <input type="text" id="fatherAddress" name="fatherAddress" placeholder="Father's home address">
+                        </div>
+                        <div class="form-group">
+                            <label for="fatherEmail">Email *</label>
+                            <input type="email" id="fatherEmail" name="fatherEmail" placeholder="father@email.com" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fatherPhone">Phone *</label>
+                            <input type="tel" id="fatherPhone" name="fatherPhone" placeholder="+94 XX XXX XXXX" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="fatherWorkPlace">Work Place *</label>
+                            <input type="text" id="fatherWorkPlace" name="fatherWorkPlace" placeholder="Father's workplace" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="window.location.href='student-dashboard.html'">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-save"></i> Save Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Updating profile...</p>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-check-circle text-success"></i> Profile Updated</h3>
+            </div>
+            <div class="modal-body">
+                <p>Your profile has been updated successfully!</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="closeSuccessModal()">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../assets/js/config.js"></script>
+    <script src="../../assets/js/student-profile-edit.js"></script>
+</body>
+</html>

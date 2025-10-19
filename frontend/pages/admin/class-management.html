@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class Management - Bubby</title>
+    <link rel="stylesheet" href="../../assets/css/admin-dashboard.css">
+    <link rel="stylesheet" href="../../assets/css/class-management.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <h2><i class="fas fa-home"></i> Dashboard</h2>
+            </div>
+            <nav class="nav-menu">
+                <!-- Quick Access Section -->
+                <div class="nav-section">
+                    <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('dashboard')">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('inactive-users')">
+                        <i class="fas fa-user-slash"></i>
+                        <span>Inactive Users</span>
+                    </a>
+                    <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('kids')">
+                        <i class="fas fa-child"></i>
+                        <span>Kids</span>
+                    </a>
+                    <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('teachers')">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <span>Teachers</span>
+                    </a>
+                    <a href="class-management.html" class="nav-item active">
+                        <i class="fas fa-school"></i>
+                        <span>Classes</span>
+                    </a>
+                </div>
+                
+                <!-- Management Section -->
+                <div class="nav-section">
+                    <div class="nav-section-title">Management</div>
+                    <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('attendance')">
+                        <i class="fas fa-calendar-check"></i>
+                        <span>Attendance</span>
+                    </a>
+                    <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('finance')">
+                        <i class="fas fa-dollar-sign"></i>
+                        <span>Finance</span>
+                    </a>
+                    <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('events')">
+                        <i class="fas fa-calendar"></i>
+                        <span>Events & Activities</span>
+                    </a>
+                    <a href="meal-management.html" class="nav-item">
+                        <i class="fas fa-utensils"></i>
+                        <span>Meal</span>
+                    </a>
+                    <a href="media-gallery.html" class="nav-item">
+                        <i class="fas fa-images"></i>
+                        <span>Media & Gallery</span>
+                    </a>
+                </div>
+                
+                <!-- Communication Section -->
+                <div class="nav-section">
+                    <div class="nav-section-title">Communication</div>
+                    <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('messages')">
+                        <i class="fas fa-envelope"></i>
+                        <span>Messages</span>
+                    </a>
+                </div>
+                
+                <!-- Account Section -->
+                <div class="nav-divider"></div>
+                <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('settings')">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('profile')">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+                <a href="#" class="nav-item" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Log Out</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Dashboard style header -->
+            <div class="header class-header-bar">
+                <div class="header-left">
+                    <h1>Classes</h1>
+                    <span class="date" id="classHeaderDate"></span>
+                </div>
+                <div class="header-right">
+                    <div class="search-container">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="classSearch" placeholder="Search classes...">
+                    </div>
+                    <div class="header-icons">
+                        <i class="fas fa-sync-alt" id="refreshClasses" title="Refresh"></i>
+                        <i class="fas fa-bell" title="Notifications"></i>
+                        <div class="profile-info">
+                            <div class="profile-avatar css-avatar" data-initial="A">A</div>
+                            <div>
+                                <span class="profile-name" id="classAdminName">Admin User</span>
+                                <span class="profile-role">Admin</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics Section -->
+            <div class="stats-section">
+                <div class="stat-card primary">
+                    <div class="stat-icon">
+                        <i class="fas fa-school"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-number" id="totalClassCount">1</div>
+                        <div class="stat-label">Total Classes</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Primary action bar under stats -->
+            <div class="class-primary-actions">
+                <button class="add-new-btn large" onclick="showAddClassModal()"><i class="fas fa-plus"></i> Add New Class</button>
+            </div>
+
+            <!-- Classes List Box -->
+            <div class="classes-box">
+                <div class="classes-header">
+                    <h2>Classes</h2>
+                </div>
+                <div class="classes-content">
+                    <div id="classesList" class="classes-grid">
+                        <!-- Classes will be displayed here -->
+                        <div class="no-classes">
+                            <i class="fas fa-school"></i>
+                            <p>No classes added yet</p>
+                            <span>Click "Add New Class" to get started</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Class Modal -->
+    <div id="addClassModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Class</h2>
+                <button class="close-btn" onclick="closeAddClassModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="addClassForm">
+                    <div class="form-group">
+                        <label for="className">Class Name</label>
+                        <input type="text" id="className" name="className" placeholder="Enter class name (e.g., Grade 1-A)" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="teacherName">Assigned Teacher</label>
+                        <input type="text" id="teacherName" name="teacherName" placeholder="Enter teacher's name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="teacherEmail">Teacher Email</label>
+                        <input type="email" id="teacherEmail" name="teacherEmail" placeholder="Enter teacher's email">
+                    </div>
+                    <div class="form-group">
+                        <label for="classCapacity">Total Students</label>
+                        <input type="number" id="classCapacity" name="classCapacity" placeholder="Maximum students" min="1" max="50">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="cancel-btn" onclick="closeAddClassModal()">Cancel</button>
+                        <button type="submit" class="add-btn">Add Class</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Message -->
+    <div id="successMessage" class="success-message">
+        <i class="fas fa-check-circle"></i>
+        <span>Class added successfully!</span>
+    </div>
+
+    <script src="../../assets/js/config.js"></script>
+    <script src="../../assets/js/admin-dashboard.js"></script>
+    <script src="../../assets/js/class-management.js"></script>
+    
+    <script>
+        // Header date + refresh animation
+        (function(){
+            const el = document.getElementById('classHeaderDate');
+            if(el){ el.textContent = new Intl.DateTimeFormat('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}).format(new Date()); }
+            const r = document.getElementById('refreshClasses');
+            if(r){ r.addEventListener('click',()=>{r.classList.add('rotating');setTimeout(()=>r.classList.remove('rotating'),800);/* future: reload classes */}); }
+        })();
+
+        // Navigation function for connecting sections
+        function navigateToSection(sectionName) {
+            // Store the target section in localStorage so admin dashboard can show it
+            localStorage.setItem('targetSection', sectionName);
+            // Navigate to admin dashboard - it will automatically show the correct section
+            window.location.href = 'admin-dashboard.html#' + sectionName;
+        }
+    </script>
+    <style>
+        .class-header-bar{margin-bottom:1.75rem;}
+        .class-primary-actions{margin:-.75rem 0 2rem;display:flex;justify-content:flex-start;}
+        .add-new-btn.large{font-size:.95rem;padding:.9rem 1.6rem;border-radius:10px;box-shadow:0 4px 14px -4px rgba(230,126,34,.4);} 
+        #refreshClasses.rotating{animation:spin .6s linear;}@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+        .class-header-bar .search-container input{min-width:180px;}
+        @media(max-width:780px){.class-primary-actions{justify-content:stretch}.add-new-btn.large{flex:1}}
+    </style>
+</body>
+</html>

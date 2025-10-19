@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media & Gallery - School Management System</title>
+    <!-- Unified admin styling -->
+    <link rel="stylesheet" href="../../assets/css/admin-dashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Media Gallery Specific Styles */
+        .main-content {margin-left:250px;flex:1;padding:2rem;background:#f8fafc;min-height:100vh;}
+        .header {margin-bottom:1.75rem;}
+        .header-left h1 {margin-bottom:.35rem;}
+        .header .date {font-size:.85rem;font-weight:500;color:#666;}
+
+        /* Upload Section */
+        .upload-section {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .upload-container {
+            flex: 1;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .upload-box {
+            border: 2px dashed #ddd;
+            border-radius: 12px;
+            padding: 3rem 2rem;
+            text-align: center;
+            background: #fafafa;
+            transition: all 0.3s ease;
+        }
+
+        .upload-box:hover {
+            border-color: #FF8C00;
+            background: #fff5e6;
+        }
+
+        .upload-icon {
+            font-size: 4rem;
+            color: #FF8C00;
+            margin-bottom: 1rem;
+        }
+
+        .upload-box h3 {
+            color: #333;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .upload-box p {
+            color: #666;
+            margin-bottom: 0;
+            font-size: 1rem;
+        }
+
+        /* Form Section */
+        .form-container {
+            flex: 1;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #FF8C00;
+            box-shadow: 0 0 0 2px rgba(255, 140, 0, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-cancel {
+            background: #f5f5f5;
+            color: #666;
+        }
+
+        .btn-cancel:hover {
+            background: #eee;
+        }
+
+        .btn-save {
+            background: #FF8C00;
+            color: white;
+        }
+
+        .btn-save:hover {
+            background: #e67c00;
+            transform: translateY(-1px);
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            padding: 2rem;
+        }
+
+        .media-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .media-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .media-card {
+            position: relative;
+        }
+
+        .delete-media-btn {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: rgba(220, 53, 69, 0.9);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .media-card:hover .delete-media-btn {
+            opacity: 1;
+        }
+
+        .delete-media-btn:hover {
+            background: rgba(220, 53, 69, 1);
+            transform: scale(1.1);
+        }
+
+        .media-thumbnail {
+            width: 100%;
+            height: 150px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .media-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .media-card:hover .media-thumbnail img {
+            transform: scale(1.05);
+        }
+
+        .media-info {
+            padding: 1.2rem;
+        }
+
+        .media-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .media-description {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.4;
+            margin-bottom: 0.8rem;
+        }
+
+        .media-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .see-more {
+            color: #FF8C00;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            transition: color 0.3s ease;
+        }
+
+        .see-more:hover {
+            color: #e67c00;
+        }
+
+        .see-more i {
+            font-size: 0.7rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2><i class="fas fa-graduation-cap"></i> EduAdmin</h2>
+            </div>
+            
+            <nav class="nav-menu">
+                <!-- Dashboard Section -->
+                <div class="nav-section">
+                    <div class="nav-section-title">Dashboard</div>
+                    <a href="admin-dashboard.html" class="nav-item">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('kids')">
+                        <i class="fas fa-child"></i>
+                        <span>Kids</span>
+                    </a>
+                    <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('teachers')">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <span>Teachers</span>
+                    </a>
+                    <a href="class-management.html" class="nav-item">
+                        <i class="fas fa-school"></i>
+                        <span>Classes</span>
+                    </a>
+                </div>
+                
+                <!-- Management Section -->
+                <div class="nav-section">
+                    <div class="nav-section-title">Management</div>
+                    <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('attendance')">
+                        <i class="fas fa-calendar-check"></i>
+                        <span>Attendance</span>
+                    </a>
+                    <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('finance')">
+                        <i class="fas fa-dollar-sign"></i>
+                        <span>Finance</span>
+                    </a>
+                    <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('events')">
+                        <i class="fas fa-calendar"></i>
+                        <span>Events & Activities</span>
+                    </a>
+                    <a href="meal-management.html" class="nav-item">
+                        <i class="fas fa-utensils"></i>
+                        <span>Meal</span>
+                    </a>
+                    <a href="#media-gallery" class="nav-item active">
+                        <i class="fas fa-images"></i>
+                        <span>Media & Gallery</span>
+                    </a>
+                </div>
+                
+                <!-- Communication Section -->
+                <div class="nav-section">
+                    <div class="nav-section-title">Communication</div>
+                    <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('messages')">
+                        <i class="fas fa-envelope"></i>
+                        <span>Messages</span>
+                    </a>
+                </div>
+                
+                <!-- Account Section -->
+                <div class="nav-divider"></div>
+                <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('settings')">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('profile')">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+                <a href="../../auth/login.html" class="nav-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Log Out</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header (Dashboard style) -->
+            <div class="header">
+                <div class="header-left">
+                    <h1>Media & Gallery</h1>
+                    <span class="date" id="mediaTodayDate"></span>
+                </div>
+                <div class="header-right">
+                    <div class="search-container">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="media-search" placeholder="Search here...">
+                    </div>
+                    <div class="header-icons">
+                        <button id="deleteAllBtn" style="background: #dc3545; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; margin-right: 1rem;" title="Delete All Media">
+                            <i class="fas fa-trash"></i> Delete All
+                        </button>
+                        <i class="fas fa-sync-alt" id="refreshMedia" title="Refresh"></i>
+                        <i class="fas fa-bell" title="Notifications"></i>
+                        <div class="profile-info">
+                            <div class="profile-avatar css-avatar" data-initial="A">A</div>
+                            <div>
+                                <span class="profile-name" id="mediaAdminName">Admin User</span>
+                                <span class="profile-role">Admin</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upload and Form Section -->
+            <div class="upload-section">
+                <!-- Upload Container -->
+                <div class="upload-container">
+                    <div class="upload-box" id="mediaDropZone">
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <h3>Upload Photos, Videos & Folders</h3>
+                        <p id="mediaDropHelp">Drag & drop files/folders or click to browse</p>
+                        <input type="file" id="mediaFilesInput" accept="image/*,video/*" multiple style="display:none;" />
+                        <input type="file" id="mediaFolderInput" webkitdirectory multiple style="display:none;" />
+                        <div style="margin-top:1rem;display:flex;gap:.5rem;justify-content:center;">
+                            <button type="button" id="uploadFilesBtn" style="padding:.5rem 1rem;background:#FF8C00;color:white;border:none;border-radius:6px;cursor:pointer;font-size:.85rem;">
+                                <i class="fas fa-file-upload"></i> Upload Files
+                            </button>
+                            <button type="button" id="uploadFolderBtn" style="padding:.5rem 1rem;background:#28a745;color:white;border:none;border-radius:6px;cursor:pointer;font-size:.85rem;">
+                                <i class="fas fa-folder-open"></i> Upload Folder
+                            </button>
+                        </div>
+                    </div>
+                    <div id="mediaFileChips" style="margin-top:1rem;display:flex;flex-wrap:wrap;gap:.5rem;"></div>
+                </div>
+
+                <!-- Form Container -->
+                <div class="form-container">
+                    <form id="mediaCreateForm">
+                        <div class="form-group">
+                            <label for="mediaName">Name</label>
+                            <input type="text" id="mediaName" name="mediaName" placeholder="Enter media name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="mediaDate">Upload Date</label>
+                            <input type="date" id="mediaDate" name="mediaDate">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="mediaDescription">Description</label>
+                            <textarea id="mediaDescription" name="mediaDescription" placeholder="Description" rows="4"></textarea>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-cancel">Cancel</button>
+                            <button type="submit" class="btn btn-save" id="saveMediaBtn">Save</button>
+                        </div>
+                        <div id="mediaStatus" style="margin-top:1rem;font-size:.8rem;font-weight:600;letter-spacing:.4px;"></div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Gallery Section -->
+            <div class="gallery-section">
+                <div class="gallery-grid" id="mediaGalleryGrid">
+                    <!-- Media cards rendered dynamically -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../../assets/js/config.js"></script>
+    <script>
+        const API_BASE = window.API_BASE_URL || 'http://localhost:5000';
+        let selectedFiles = [];
+
+        function bytesToSize(bytes){ if(bytes===0) return '0B'; const k=1024; const sizes=['B','KB','MB','GB']; const i=Math.floor(Math.log(bytes)/Math.log(k)); return parseFloat((bytes/Math.pow(k,i)).toFixed(1))+sizes[i]; }
+        function createChip(file, idx){ 
+            const chip=document.createElement('div'); 
+            chip.style.cssText='background:#fff;border:1px solid #eee;padding:.35rem .6rem;border-radius:20px;font-size:.65rem;font-weight:600;display:inline-flex;align-items:center;gap:.4rem;'; 
+            const folderPath = file.webkitRelativePath ? file.webkitRelativePath.split('/').slice(0, -1).join('/') : '';
+            const displayName = folderPath ? `${folderPath}/${file.name}` : file.name;
+            chip.innerHTML=`<span title="${displayName}">${displayName.length > 30 ? displayName.substring(0, 30) + '...' : displayName}</span><span style="opacity:.6;">${bytesToSize(file.size||0)}</span><button data-index="${idx}" style="background:none;border:none;color:#ff6a00;cursor:pointer;font-size:.8rem;">×</button>`; 
+            chip.querySelector('button').onclick=(e)=>{ const i=+e.target.dataset.index; selectedFiles.splice(i,1); renderChips(); }; 
+            return chip; 
+        }
+        function renderChips(){ const wrap=document.getElementById('mediaFileChips'); wrap.innerHTML=''; selectedFiles.forEach((f,i)=> wrap.appendChild(createChip(f,i))); }
+
+        async function fileToDataUrl(file){ return new Promise(res=>{ const r=new FileReader(); r.onload=e=>res(e.target.result); r.readAsDataURL(file); }); }
+
+        function formatCard(item){ const thumb=(item.files[0]&&item.files[0].url)||''; const date=new Date(item.uploadDate||item.createdAt).toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'}); return `<div class="media-card" data-id="${item._id}"><button class="delete-media-btn" onclick="deleteMediaItem('${item._id}')" title="Delete this media item"><i class="fas fa-trash"></i></button><div class="media-thumbnail">${thumb.startsWith('data:')?`<img src='${thumb}' alt='${item.title}'>`: `<img src='${thumb}' alt='${item.title}'>`}</div><div class="media-info"><h4 class="media-title">${item.title}</h4><p class="media-description">${(item.description||'').substring(0,90)}${item.description&&item.description.length>90?'...':''}</p><div class="media-footer"><span class="media-date">${date}</span><a href="media-view.html?id=${item._id}" class="see-more">see more... <i class="fas fa-external-link-alt"></i></a></div></div></div>`; }
+
+        async function loadMedia(){ const grid=document.getElementById('mediaGalleryGrid'); grid.innerHTML='<p style="grid-column:1/-1;text-align:center;color:#777;">Loading...</p>'; try{ const r=await fetch(`${API_BASE}/api/media`); const j=await r.json(); if(!j.success) throw new Error('Load failed'); if(j.data.length === 0) { grid.innerHTML='<p style="grid-column:1/-1;text-align:center;color:#777;padding:3rem;">No media items found. Upload some photos or videos to get started!</p>'; } else { grid.innerHTML=j.data.map(formatCard).join(''); } }catch(err){ grid.innerHTML='<p style="grid-column:1/-1;color:#c00;">Failed to load media.</p>'; }}
+
+        async function deleteMediaItem(mediaId) {
+            if (!confirm('Are you sure you want to delete this media item? This action cannot be undone.')) {
+                return;
+            }
+            
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch(`${API_BASE}/api/media/${mediaId}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        ...(token ? { 'Authorization': `Bearer ${token}` } : {})
+                    }
+                });
+                
+                if (response.status === 401 || response.status === 403) {
+                    alert('Unauthorized. Please login as admin first.');
+                    return;
+                }
+                
+                const result = await response.json();
+                if (result.success) {
+                    // Remove the media card from the UI immediately
+                    const mediaCard = document.querySelector(`[data-id="${mediaId}"]`);
+                    if (mediaCard) {
+                        mediaCard.remove();
+                    }
+                    
+                    // Show success message
+                    const statusEl = document.getElementById('mediaStatus');
+                    statusEl.style.color = '#28a745';
+                    statusEl.textContent = 'Media item deleted successfully';
+                    setTimeout(() => statusEl.textContent = '', 3000);
+                } else {
+                    alert('Failed to delete media item: ' + (result.message || 'Unknown error'));
+                }
+            } catch (error) {
+                console.error('Delete media item error:', error);
+                alert('Failed to delete media item. Please try again.');
+            }
+        }
+
+        async function deleteAllMedia() {
+            if (!confirm('Are you sure you want to delete ALL media items? This action cannot be undone.')) {
+                return;
+            }
+            
+            try {
+                const token = localStorage.getItem('token');
+                const mediaCards = document.querySelectorAll('.media-card');
+                const mediaIds = Array.from(mediaCards).map(card => card.dataset.id);
+                
+                if (mediaIds.length === 0) {
+                    alert('No media items to delete.');
+                    return;
+                }
+                
+                // Delete all media items
+                const deletePromises = mediaIds.map(mediaId => 
+                    fetch(`${API_BASE}/api/media/${mediaId}`, {
+                        method: 'DELETE',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            ...(token ? { 'Authorization': `Bearer ${token}` } : {})
+                        }
+                    })
+                );
+                
+                const results = await Promise.all(deletePromises);
+                const failedDeletes = results.filter(r => !r.ok);
+                
+                if (failedDeletes.length === 0) {
+                    // Clear the gallery immediately
+                    document.getElementById('mediaGalleryGrid').innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#777;padding:3rem;">No media items found. Upload some photos or videos to get started!</p>';
+                    
+                    // Show success message
+                    const statusEl = document.getElementById('mediaStatus');
+                    statusEl.style.color = '#28a745';
+                    statusEl.textContent = `Successfully deleted ${mediaIds.length} media item(s)`;
+                    setTimeout(() => statusEl.textContent = '', 3000);
+                } else {
+                    alert(`Failed to delete ${failedDeletes.length} media item(s). Please try again.`);
+                }
+            } catch (error) {
+                console.error('Delete all media error:', error);
+                alert('Failed to delete media items. Please try again.');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded',()=>{
+
+            loadMedia();
+
+            // Add event listener for delete all button
+            const deleteAllBtn = document.getElementById('deleteAllBtn');
+            if (deleteAllBtn) {
+                deleteAllBtn.addEventListener('click', deleteAllMedia);
+            }
+
+            const dz=document.getElementById('mediaDropZone'); 
+            const input=document.getElementById('mediaFilesInput');
+            const folderInput=document.getElementById('mediaFolderInput');
+            const uploadFilesBtn=document.getElementById('uploadFilesBtn');
+            const uploadFolderBtn=document.getElementById('uploadFolderBtn');
+            
+            // Button event listeners
+            uploadFilesBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                console.log('Upload Files button clicked');
+                input.click();
+            });
+            
+            uploadFolderBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                console.log('Upload Folder button clicked');
+                
+                // Check if webkitdirectory is supported
+                if (folderInput.webkitdirectory !== undefined) {
+                    folderInput.click();
+                } else {
+                    alert('Folder upload is not supported in this browser. Please use a modern browser like Chrome, Firefox, or Edge.');
+                }
+            });
+            
+            dz.addEventListener('click',(e)=> {
+                if(e.target === dz || e.target.classList.contains('upload-icon') || e.target.classList.contains('upload-box')) {
+                    console.log('Drop zone clicked - opening file input');
+                    input.click();
+                }
+            });
+            dz.addEventListener('dragover',e=>{e.preventDefault();dz.style.borderColor='#FF8C00';});
+            dz.addEventListener('dragleave',()=> dz.style.borderColor='#ddd');
+            dz.addEventListener('drop',e=>{e.preventDefault();dz.style.borderColor='#ddd'; handleFiles(e.dataTransfer.files);});
+            input.addEventListener('change',e=> {
+                console.log('File input changed:', e.target.files.length, 'files');
+                handleFiles(e.target.files);
+            });
+            folderInput.addEventListener('change',e=> {
+                console.log('Folder input changed:', e.target.files.length, 'files');
+                if(e.target.files.length > 0) {
+                    // Show success message
+                    const statusEl = document.getElementById('mediaStatus');
+                    statusEl.style.color = '#28a745';
+                    statusEl.textContent = `Selected ${e.target.files.length} files from folder`;
+                    setTimeout(() => statusEl.textContent = '', 3000);
+                }
+                handleFiles(e.target.files);
+            });
+            function handleFiles(fileList){ 
+                console.log('Handling files:', fileList.length);
+                [...fileList].forEach(f=> {
+                    console.log('Adding file:', f.name, 'from folder:', f.webkitRelativePath);
+                    selectedFiles.push(f);
+                }); 
+                renderChips(); 
+            }
+            document.getElementById('mediaCreateForm').addEventListener('submit', async (e)=>{
+                e.preventDefault();
+                const title=document.getElementById('mediaName').value.trim();
+                const uploadDate=document.getElementById('mediaDate').value;
+                const description=document.getElementById('mediaDescription').value.trim();
+                const statusEl=document.getElementById('mediaStatus');
+                statusEl.style.color='#666';
+                if(!title){ statusEl.textContent='Please enter a name / title.'; return; }
+                if(selectedFiles.length===0){ statusEl.textContent='Select at least one image or video.'; return; }
+                const totalBytes = selectedFiles.reduce((s,f)=>s+f.size,0);
+                if(totalBytes > 8*1024*1024){ statusEl.style.color='#c0392b'; statusEl.textContent='Total size exceeds 8MB limit for this simple base64 demo.'; return; }
+                const saveBtn=document.getElementById('saveMediaBtn'); saveBtn.disabled=true; saveBtn.textContent='Saving...'; statusEl.textContent='Encoding files...';
+                try {
+                    const filesPayload=[]; let idx=0; for(const f of selectedFiles){ statusEl.textContent=`Encoding file ${++idx}/${selectedFiles.length}...`; const url=await fileToDataUrl(f); filesPayload.push({ filename:f.name, url, mimeType:f.type, size:f.size, folderPath: f.webkitRelativePath ? f.webkitRelativePath.split('/').slice(0, -1).join('/') : null }); }
+                    statusEl.textContent='Uploading...';
+
+                    const token=localStorage.getItem('token');
+
+                    const res=await fetch(`${API_BASE}/api/media`, { method:'POST', headers:{ 'Content-Type':'application/json', ...(token?{Authorization:`Bearer ${token}`}:{}) }, body:JSON.stringify({ title, description, uploadDate, files:filesPayload }) });
+
+                    if(res.status===401 || res.status===403){ statusEl.style.color='#c0392b'; statusEl.textContent='Unauthorized. Please login as admin first.'; throw new Error('Unauthorized'); }
+
+                    const json=await res.json(); if(!json.success) { statusEl.style.color='#c0392b'; statusEl.textContent=json.message||'Save failed'; throw new Error(json.message||'Save failed'); }
+
+                    statusEl.style.color='#2e7d32'; statusEl.textContent='Saved ✔';
+
+                    // Optimistic prepend without full reload
+
+                    const grid=document.getElementById('mediaGalleryGrid'); grid.insertAdjacentHTML('afterbegin', formatCard(json.data));
+
+                    selectedFiles=[]; renderChips(); e.target.reset();
+
+                } catch (err){ console.error(err); } finally { saveBtn.disabled=false; saveBtn.textContent='Save'; setTimeout(()=>{ if(statusEl.textContent.startsWith('Saved')) statusEl.textContent=''; },2500); }
+
+            });
+
+            const cancelBtn=document.querySelector('.btn-cancel'); if(cancelBtn){ cancelBtn.addEventListener('click',()=>{ document.getElementById('mediaCreateForm').reset(); selectedFiles=[]; renderChips(); }); }
+
+        });
+
+    </script>
+
+    <script>
+
+        // Set current formatted date similar to dashboard header
+
+        (function(){
+
+            const dateEl = document.getElementById('mediaTodayDate');
+
+            if(dateEl){
+
+                const now = new Date();
+
+                dateEl.textContent = new Intl.DateTimeFormat('en-US', {weekday:'long', month:'long', day:'numeric', year:'numeric'}).format(now);
+
+            }
+
+            const refresh = document.getElementById('refreshMedia');
+
+            if(refresh){
+
+                refresh.addEventListener('click', async ()=>{
+
+                    refresh.classList.add('rotating');
+
+                    // Reload media items
+                    await loadMedia();
+
+                    setTimeout(()=>refresh.classList.remove('rotating'), 800);
+
+                });
+
+            }
+
+        })();
+
+    </script>
+
+    <style>
+
+        /* small rotation animation */
+
+        .header-icons i#refreshMedia.rotating{animation:spin .6s linear;}
+
+        @keyframes spin {from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+    </style>
+</body>
+</html>

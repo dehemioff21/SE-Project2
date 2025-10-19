@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Bubby</title>
+    <link rel="stylesheet" href="../../assets/css/admin-dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <h2><i class="fas fa-home"></i> Dashboard</h2>
+            </div>
+            <nav class="nav-menu">
+                <!-- Quick Access Section -->
+                <div class="nav-section">
+                    <a href="#dashboard" class="nav-item active">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#inactive-users" class="nav-item">
+                        <i class="fas fa-user-slash"></i>
+                        <span>Inactive Users</span>
+                    </a>
+                    <a href="#kids" class="nav-item">
+                        <i class="fas fa-child"></i>
+                        <span>Kids</span>
+                    </a>
+                    <a href="#teachers" class="nav-item">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <span>Teachers</span>
+                    </a>
+                    <a href="class-management.html" class="nav-item">
+                        <i class="fas fa-school"></i>
+                        <span>Classes</span>
+                    </a>
+                </div>
+                
+                <!-- Management Section -->
+                <div class="nav-section">
+                    <div class="nav-section-title">Management</div>
+                    <a href="#attendance" class="nav-item">
+                        <i class="fas fa-calendar-check"></i>
+                        <span>Attendance</span>
+                    </a>
+                    <a href="#finance" class="nav-item">
+                        <i class="fas fa-dollar-sign"></i>
+                        <span>Finance</span>
+                    </a>
+                    <a href="event-activity-management.html" class="nav-item">
+                        <i class="fas fa-calendar"></i>
+                        <span>Events & Activities</span>
+                    </a>
+                    <a href="meal-management.html" class="nav-item">
+                        <i class="fas fa-utensils"></i>
+                        <span>Meal</span>
+                    </a>
+                    <a href="media-gallery.html" class="nav-item">
+                        <i class="fas fa-images"></i>
+                        <span>Media & Gallery</span>
+                    </a>
+                </div>
+                
+                <!-- Communication Section -->
+                <div class="nav-section">
+                    <div class="nav-section-title">Communication</div>
+                    <a href="#messages" class="nav-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>Messages</span>
+                    </a>
+                </div>
+                
+                <!-- Account Section -->
+                <div class="nav-divider"></div>
+                <a href="#settings" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="#profile" class="nav-item">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+                <a href="#" class="nav-item" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Log Out</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content" id="dashboard-section">
+            <!-- Header -->
+            <div class="header">
+                <div class="header-left">
+                    <h1>Dashboard</h1>
+                    <span class="date">21st September, 2025</span>
+                </div>
+                <div class="header-right">
+                    <div class="search-container">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="dashboard-search" name="dashboard-search" placeholder="Search here...">
+                    </div>
+                    <div class="header-icons">
+                        <i class="fas fa-sync-alt"></i>
+                        <i class="fas fa-bell"></i>
+                        <div class="profile-info">
+                            <div class="profile-avatar css-avatar" data-initial="A">A</div>
+                            <div>
+                                <span class="profile-name" id="adminName">Admin User</span>
+                                <span class="profile-role">Admin</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Dashboard Grid: left (stats+meal) | right (fees) -->
+            <div class="dashboard-grid">
+                <div class="left-stack">
+                    <!-- Stats Cards (left of fees) -->
+                    <div class="stats-container">
+                        <div class="stat-card">
+                            <div class="stat-number" id="totalKids">0</div>
+                            <div class="stat-label">Total Kids</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="totalTeachers">0</div>
+                            <div class="stat-label">Total Teachers</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="totalClasses">0</div>
+                            <div class="stat-label">Total Classes</div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Access moved up to left column -->
+                    <div class="quick-access-section">
+                        <h3>Quick Access</h3>
+                        <div class="quick-access-grid">
+                            <div class="quick-access-item" onclick="handleQuickAccess(event)" data-action="Inactive Users">
+                                <i class="fas fa-user-slash"></i>
+                                <span>Inactive Users</span>
+                            </div>
+                            <div class="quick-access-item" onclick="handleQuickAccess(event)" data-action="Kids">
+                                <i class="fas fa-user-plus"></i>
+                                <span>Kids</span>
+                            </div>
+                            <div class="quick-access-item" onclick="handleQuickAccess(event)" data-action="Teachers">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                                <span>Teachers</span>
+                            </div>
+                            <div class="quick-access-item" onclick="handleQuickAccess(event)" data-action="Classes">
+                                <i class="fas fa-school"></i>
+                                <span>Class</span>
+                            </div>
+                            <div class="quick-access-item" onclick="handleQuickAccess(event)" data-action="Attendance">
+                                <i class="fas fa-calendar-check"></i>
+                                <span>Attendance</span>
+                            </div>
+                            <div class="quick-access-item" onclick="handleQuickAccess(event)" data-action="Finance">
+                                <i class="fas fa-dollar-sign"></i>
+                                <span>Finance</span>
+                            </div>
+                            <div class="quick-access-item" onclick="handleQuickAccess(event)" data-action="Events & Activities">
+                                <i class="fas fa-calendar"></i>
+                                <span>Event & Activity</span>
+                            </div>
+                            <div class="quick-access-item" onclick="handleQuickAccess(event)" data-action="Meal">
+                                <i class="fas fa-utensils"></i>
+                                <span>Meal</span>
+                            </div>
+                            <div class="quick-access-item" onclick="handleQuickAccess(event)" data-action="Media & Gallery">
+                                <i class="fas fa-images"></i>
+                                <span>Media & Gallery</span>
+                            </div>
+                            <div class="quick-access-item" onclick="handleQuickAccess(event)" data-action="Message">
+                                <i class="fas fa-envelope"></i>
+                                <span>Message</span>
+                            </div>
+                            <div class="quick-access-item" onclick="window.location.href='event-activity-management.html'">
+                                <i class="fas fa-calendar-plus"></i>
+                                <span>Event & Activity</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Event & Activity moved under Quick Access -->
+                    <div class="events-section">
+                        <h3>Event & Activity</h3>
+                        <div class="event-list">
+                            <div class="event-item completed">
+                                <div class="event-status"></div>
+                                <div class="event-details">
+                                    <strong>Book</strong>
+                                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit</p>
+                                </div>
+                                <button class="event-action">×</button>
+                            </div>
+                            <div class="event-item completed">
+                                <div class="event-status"></div>
+                                <div class="event-details">
+                                    <strong>Book</strong>
+                                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit</p>
+                                </div>
+                                <button class="event-action">×</button>
+                            </div>
+                            <div class="event-item pending">
+                                <div class="event-status"></div>
+                                <div class="event-details">
+                                    <strong>Pending Event</strong>
+                                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="events-actions">
+                            <button class="manage-events-btn" onclick="window.location.href='event-activity-management.html'">
+                                <i class="fas fa-cog"></i>
+                                Manage Events
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right column: Monthly Kids Fees on top, meals below -->
+                <div class="right-panel">
+                    <div class="fees-chart-card">
+                        <div class="fees-chart-container">
+                            <h3>Monthly Kids Fees</h3>
+                            <div class="chart-section">
+                                <div class="donut-chart">
+                                    <svg viewBox="0 0 42 42" class="donut">
+                                        <circle class="donut-hole" cx="21" cy="21" r="15.915" fill="transparent"></circle>
+                                        <circle class="donut-ring" cx="21" cy="21" r="15.915" fill="transparent" stroke="#FFE8CC" stroke-width="3"></circle>
+                                        <circle class="donut-segment" cx="21" cy="21" r="15.915" fill="transparent" stroke="#FF8C00" stroke-width="3" stroke-dasharray="85 15" stroke-dashoffset="0"></circle>
+                                    </svg>
+                                    <div class="chart-center">
+                                        <span class="chart-percentage" id="feesPercentage">85%</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="fees-summary">
+                                <div class="fees-item revenue-item">
+                                    <div class="fees-amount" id="revenueAmount">Rs. 200,000</div>
+                                    <div class="fees-label">Revenue</div>
+                                </div>
+                                <div class="fees-item pending-item">
+                                    <div class="fees-amount" id="pendingAmount">Rs. 340,000</div>
+                                    <div class="fees-label">Pending</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="meal-section meals-below-fees">
+                        <h3>Today Meal</h3>
+                        <div class="meal-items">
+                            <div class="meal-item">
+                                <i class="fas fa-bread-slice"></i>
+                                <div>
+                                    <strong>Breakfast</strong>
+                                    <p>Bread<br>Eggs</p>
+                                </div>
+                            </div>
+                            <div class="meal-item">
+                                <i class="fas fa-coffee"></i>
+                                <div>
+                                    <strong>Snaks</strong>
+                                    <p>Cookies<br>Milk</p>
+                                </div>
+                            </div>
+                            <div class="meal-item">
+                                <i class="fas fa-utensils"></i>
+                                <div>
+                                    <strong>Lunch</strong>
+                                    <p>Chicken<br>Rice</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- School Calendar section -->
+                    <div class="full-calendar-section calendar-in-right-panel">
+                        <div class="calendar-header">
+                            <h3>School Calendar</h3>
+                            <div class="calendar-controls">
+                                <button class="calendar-nav-btn" id="prevMonth">&lt;</button>
+                                <span class="current-month-year" id="currentMonthYear">October 2025</span>
+                                <button class="calendar-nav-btn" id="nextMonth">&gt;</button>
+                            </div>
+                        </div>
+                        <div class="full-calendar">
+                            <div class="calendar-days">
+                                <span>Sun</span>
+                                <span>Mon</span>
+                                <span>Tue</span>
+                                <span>Wed</span>
+                                <span>Thu</span>
+                                <span>Fri</span>
+                                <span>Sat</span>
+                            </div>
+                            <div class="full-calendar-grid" id="fullCalendarGrid">
+                                <!-- Full calendar dates will be generated by JavaScript -->
+                                <div class="calendar-date">1</div>
+                                <div class="calendar-date">2</div>
+                                <div class="calendar-date">3</div>
+                                <div class="calendar-date">4</div>
+                                <div class="calendar-date today">5</div>
+                                <div class="calendar-date">6</div>
+                                <div class="calendar-date">7</div>
+                                <div class="calendar-date">8</div>
+                                <div class="calendar-date">9</div>
+                                <div class="calendar-date">10</div>
+                                <div class="calendar-date">11</div>
+                                <div class="calendar-date">12</div>
+                                <div class="calendar-date">13</div>
+                                <div class="calendar-date">14</div>
+                                <div class="calendar-date">15</div>
+                                <div class="calendar-date">16</div>
+                                <div class="calendar-date">17</div>
+                                <div class="calendar-date">18</div>
+                                <div class="calendar-date">19</div>
+                                <div class="calendar-date">20</div>
+                                <div class="calendar-date">21</div>
+                                <div class="calendar-date">22</div>
+                                <div class="calendar-date">23</div>
+                                <div class="calendar-date">24</div>
+                                <div class="calendar-date">25</div>
+                                <div class="calendar-date">26</div>
+                                <div class="calendar-date">27</div>
+                                <div class="calendar-date">28</div>
+                                <div class="calendar-date">29</div>
+                                <div class="calendar-date">30</div>
+                                <div class="calendar-date">31</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content Sections -->
+            <div class="content-sections">
+                <!-- Left Section -->
+                <div class="left-section">
+                    <!-- Events section moved to top left column -->
+                </div>
+
+                <!-- Right Section -->
+                <div class="right-section">
+                    <!-- Additional content can go here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create User Modal -->
+    <div id="createUserModal" class="modal">
+        <div class="modal-content large-modal">
+            <div class="modal-header">
+                <h2>Add New Kid</h2>
+                <p style="font-size: 14px; color: #666; margin: 5px 0 0 0;">All details will be saved to the database and can be edited later</p>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <form id="createUserForm">
+                <!-- Student Details Section -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h3>Student Details</h3>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group photo-upload">
+                            <label for="photo-upload">Photo *</label>
+                            <div class="photo-placeholder" id="photo-upload" title="Click to upload student photo">
+                                <img id="studentPhotoPreview" alt="Student Photo" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:6px;" />
+                                <div class="photo-placeholder-inner" id="studentPhotoPlaceholder">
+                                    <i class="fas fa-camera"></i>
+                                    <p>Click to upload<br>JPEG/PNG (max 2MB)</p>
+                                </div>
+                                <input type="file" id="studentPhotoInput" accept="image/*" style="display:none;" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="studentFirstName">First Name *</label>
+                            <input type="text" id="studentFirstName" name="studentFirstName" placeholder="Student first name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="studentLastName">Last Name *</label>
+                            <input type="text" id="studentLastName" name="studentLastName" placeholder="Student last name" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="studentFullName">Full Name *</label>
+                            <input type="text" id="studentFullName" name="studentFullName" placeholder="Student full name (surname, given name, middle name)" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="studentInitials">Name with Initial</label>
+                            <input type="text" id="studentInitials" name="studentInitials" placeholder="Initial name etc">
+                        </div>
+                        <div class="form-group">
+                            <label for="birthDate">Birth Date</label>
+                            <input type="date" id="birthDate" name="birthDate">
+                        </div>
+                        <div class="form-group">
+                            <label for="specialNotes">Special Notes *</label>
+                            <textarea id="specialNotes" name="specialNotes" placeholder="Enter any special notes about the student..."></textarea>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Gender</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-label" for="gender-male">
+                                    <input type="radio" id="gender-male" name="gender" value="male" required>
+                                    <span>Male</span>
+                                </label>
+                                <label class="checkbox-label" for="gender-female">
+                                    <input type="radio" id="gender-female" name="gender" value="female" required>
+                                    <span>Female</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="height">Height</label>
+                            <input type="text" id="height" name="height" placeholder="cm">
+                        </div>
+                        <div class="form-group">
+                            <label for="weight">Weight</label>
+                            <input type="text" id="weight" name="weight" placeholder="kg">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mother's Details Section -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h3>Mother's Details</h3>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="motherFullName">Full Name *</label>
+                            <input type="text" id="motherFullName" name="motherFullName" placeholder="Enter your first name here" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="motherInitials">Name with Initial *</label>
+                            <input type="text" id="motherInitials" name="motherInitials" placeholder="Initial name etc" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="motherAddress">Home Address</label>
+                            <input type="text" id="motherAddress" placeholder="Mother's home address">
+                        </div>
+                        <div class="form-group">
+                            <label for="motherEmail">Email *</label>
+                            <input type="email" id="motherEmail" placeholder="email@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="motherPhone">Phone *</label>
+                            <input type="tel" id="motherPhone" placeholder="+9434567890" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="motherWorkPlace">Work Place*</label>
+                            <input type="text" id="motherWorkPlace" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Father's Details Section -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h3>Father's Details</h3>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fatherFullName">Full Name *</label>
+                            <input type="text" id="fatherFullName" placeholder="Enter your first name here" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="fatherInitials">Name with Initial *</label>
+                            <input type="text" id="fatherInitials" placeholder="Initial name etc" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fatherAddress">Home Address</label>
+                            <input type="text" id="fatherAddress" placeholder="Father's home address">
+                        </div>
+                        <div class="form-group">
+                            <label for="fatherEmail">Email *</label>
+                            <input type="email" id="fatherEmail" placeholder="email@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="fatherPhone">Phone *</label>
+                            <input type="tel" id="fatherPhone" placeholder="+9434567890" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fatherWorkPlace">Work Place*</label>
+                            <input type="text" id="fatherWorkPlace" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Other Details Section -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h3>Other Details</h3>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="studentId">Student ID *</label>
+                            <input type="text" id="studentId" placeholder="Enter student ID (e.g., STU001)" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="studentClass">Class</label>
+                            <input type="text" id="studentClass" placeholder="Enter class (e.g., Grade 1A)">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="studentPassword">Password *</label>
+                            <input type="text" id="studentPassword" placeholder="Enter password for student" required>
+                            <small class="password-note" style="color: #666; font-size: 12px; display: none;">
+                                Note: Password cannot be changed once assigned
+                            </small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" onclick="closeModal()" class="btn-secondary">Cancel</button>
+                    <button type="submit" class="btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Teacher Registration Modal -->
+    <div id="createTeacherModal" class="modal">
+        <div class="modal-content large-modal">
+            <div class="modal-header">
+                <h2>Add New Teacher</h2>
+                <span class="close" onclick="closeTeacherModal()">&times;</span>
+            </div>
+            <form id="createTeacherForm">
+                <!-- Personal Details Section -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h3>Personal Details</h3>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group photo-upload">
+                            <label for="teacher-photo-upload">Photo *</label>
+                            <div class="photo-placeholder" id="teacher-photo-upload" title="Click to upload teacher photo">
+                                <img id="teacherPhotoPreview" alt="Teacher Photo" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:6px;" />
+                                <div class="photo-placeholder-inner" id="teacherPhotoPlaceholder">
+                                    <i class="fas fa-camera"></i>
+                                    <p>Click to upload<br>JPEG/PNG (max 2MB)</p>
+                                </div>
+                                <input type="file" id="teacherPhotoInput" accept="image/*" style="display:none;" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="teacherFirstName">First Name *</label>
+                            <input type="text" id="teacherFirstName" name="teacherFirstName" placeholder="Teacher first name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="teacherLastName">Last Name *</label>
+                            <input type="text" id="teacherLastName" name="teacherLastName" placeholder="Teacher last name" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="teacherFullName">Full Name *</label>
+                            <input type="text" id="teacherFullName" name="teacherFullName" placeholder="Teacher full name" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="teacherInitials">Name with Initial</label>
+                            <input type="text" id="teacherInitials" name="teacherInitials" placeholder="Name with initials">
+                        </div>
+                        <div class="form-group">
+                            <label for="teacherBirthDate">Date of Birth</label>
+                            <input type="date" id="teacherBirthDate" name="teacherBirthDate">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Gender</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-label" for="teacher-gender-male">
+                                    <input type="radio" id="teacher-gender-male" name="teacherGender" value="male" required>
+                                    <span>Male</span>
+                                </label>
+                                <label class="checkbox-label" for="teacher-gender-female">
+                                    <input type="radio" id="teacher-gender-female" name="teacherGender" value="female" required>
+                                    <span>Female</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="teacherAddress">Address</label>
+                            <input type="text" id="teacherAddress" name="teacherAddress" placeholder="Home address">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Information Section -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h3>Contact Information</h3>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="teacherEmail">Email *</label>
+                            <input type="email" id="teacherEmail" name="teacherEmail" placeholder="teacher@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="teacherPhone">Phone *</label>
+                            <input type="tel" id="teacherPhone" name="teacherPhone" placeholder="+1234567890" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Education Section -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h3>Education</h3>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="teacherUniversity">University *</label>
+                            <input type="text" id="teacherUniversity" name="teacherUniversity" placeholder="University or Institution" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="teacherDegree">Degree *</label>
+                            <input type="text" id="teacherDegree" name="teacherDegree" placeholder="Degree (e.g., B.Ed, M.Ed)" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="teacherStartDate">Start Date *</label>
+                            <input type="date" id="teacherStartDate" name="teacherStartDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="teacherEndDate">End Date *</label>
+                            <input type="date" id="teacherEndDate" name="teacherEndDate" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Professional Details Section -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h3>Professional Details</h3>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="teacherExperience">Years of Work Experience *</label>
+                            <input type="number" id="teacherExperience" name="teacherExperience" placeholder="Years of experience" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="teacherWorkPlace">Current Work Place</label>
+                            <input type="text" id="teacherWorkPlace" name="teacherWorkPlace" placeholder="Previous or current workplace">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="teacherSubject">Specialization/Subject *</label>
+                            <input type="text" id="teacherSubject" name="teacherSubject" placeholder="Subject or specialization area" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="teacherSpecialNotes">Special Notes</label>
+                            <textarea id="teacherSpecialNotes" name="teacherSpecialNotes" placeholder="Additional notes about the teacher..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Account Details Section -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h3>Account Details</h3>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="teacherId">Teacher ID * <small>(must start with "TT")</small></label>
+                            <input type="text" id="teacherId" name="teacherId" placeholder="Enter teacher ID (e.g., TT001, TT123)" pattern="^TT[A-Za-z0-9]{3,}$" title="Teacher ID must start with 'TT' followed by at least 3 characters" required>
+                            <div class="input-hint">Teacher ID must start with "TT" prefix (e.g., TT001, TT123)</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="teacherPassword">Password *</label>
+                            <input type="password" id="teacherPassword" name="teacherPassword" placeholder="Enter password for teacher" required>
+                            <small class="password-note" style="color: #666; font-size: 12px; display: none;">
+                                Note: Password cannot be changed once assigned
+                            </small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" onclick="closeTeacherModal()" class="btn-secondary">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Teacher</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content success-modal">
+            <div class="modal-header">
+                <h2>User Created Successfully!</h2>
+                <span class="close" onclick="closeSuccessModal()">&times;</span>
+            </div>
+            <div class="credentials-display">
+                <p>Please save these credentials and share with the user:</p>
+                <div class="credentials">
+                    <div class="credential-item">
+                        <label for="generatedId">Student/Teacher ID:</label>
+                        <input type="text" id="generatedId" readonly>
+                        <button onclick="copyToClipboard('generatedId')" class="copy-btn">Copy</button>
+                    </div>
+                    <div class="credential-item">
+                        <label for="generatedPassword">Password:</label>
+                        <input type="text" id="generatedPassword" readonly>
+                        <button onclick="copyToClipboard('generatedPassword')" class="copy-btn">Copy</button>
+                    </div>
+                </div>
+            </div>
+            <div class="form-actions">
+                <button onclick="closeSuccessModal()" class="btn-primary">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Class Management Modal -->
+    <div id="classModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Class Management</h2>
+                <span class="close" onclick="closeClassModal()">&times;</span>
+            </div>
+            
+            <!-- Class Management Tabs -->
+            <div class="class-tabs">
+                <button class="tab-btn active" onclick="showClassTab('create')">Create Class</button>
+                <button class="tab-btn" onclick="showClassTab('manage')">Manage Classes</button>
+                <button class="tab-btn" onclick="showClassTab('assign')">Assign Teachers</button>
+            </div>
+
+            <!-- Create Class Tab -->
+            <div id="createClassTab" class="tab-content active">
+                <form id="createClassForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="className">Class Name</label>
+                            <input type="text" id="className" placeholder="e.g., Grade 1A" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="classGrade">Grade Level</label>
+                            <select id="classGrade" required>
+                                <option value="">Select Grade</option>
+                                <option value="Pre-K">Pre-K</option>
+                                <option value="Kindergarten">Kindergarten</option>
+                                <option value="Grade 1">Grade 1</option>
+                                <option value="Grade 2">Grade 2</option>
+                                <option value="Grade 3">Grade 3</option>
+                                <option value="Grade 4">Grade 4</option>
+                                <option value="Grade 5">Grade 5</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="classCapacity">Class Capacity</label>
+                            <input type="number" id="classCapacity" placeholder="Maximum students" min="1" max="50" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="classRoom">Room Number</label>
+                            <input type="text" id="classRoom" placeholder="e.g., Room 101">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="classDescription">Description</label>
+                        <textarea id="classDescription" placeholder="Class description..." rows="3"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">Create Class</button>
+                        <button type="button" class="btn-secondary" onclick="closeClassModal()">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Manage Classes Tab -->
+            <div id="manageClassTab" class="tab-content">
+                <div class="class-list">
+                    <div class="class-search">
+                        <input type="text" id="classSearchInput" placeholder="Search classes..." onkeyup="filterClasses()">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div id="classListContainer">
+                        <!-- Classes will be loaded here dynamically -->
+                        <div class="class-item">
+                            <div class="class-info">
+                                <h4>Grade 1A</h4>
+                                <p><i class="fas fa-users"></i> 25/30 students</p>
+                                <p><i class="fas fa-door-open"></i> Room 101</p>
+                            </div>
+                            <div class="class-actions">
+                                <button class="btn-edit" onclick="editClass('1')"><i class="fas fa-edit"></i></button>
+                                <button class="btn-view" onclick="viewClass('1')"><i class="fas fa-eye"></i></button>
+                                <button class="btn-delete" onclick="deleteClass('1')"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                        <div class="class-item">
+                            <div class="class-info">
+                                <h4>Grade 2B</h4>
+                                <p><i class="fas fa-users"></i> 22/25 students</p>
+                                <p><i class="fas fa-door-open"></i> Room 102</p>
+                            </div>
+                            <div class="class-actions">
+                                <button class="btn-edit" onclick="editClass('2')"><i class="fas fa-edit"></i></button>
+                                <button class="btn-view" onclick="viewClass('2')"><i class="fas fa-eye"></i></button>
+                                <button class="btn-delete" onclick="deleteClass('2')"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Assign Teachers Tab -->
+            <div id="assignTeacherTab" class="tab-content">
+                <div class="assignment-section">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="selectClass">Select Class</label>
+                            <select id="selectClass" required>
+                                <option value="">Choose a class</option>
+                                <option value="1">Grade 1A</option>
+                                <option value="2">Grade 2B</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="selectTeacher">Select Teacher</label>
+                            <select id="selectTeacher" required>
+                                <option value="">Choose a teacher</option>
+                                <option value="1">Ms. Sarah Johnson</option>
+                                <option value="2">Mr. David Smith</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="assignmentType">Assignment Type</label>
+                            <select id="assignmentType" required>
+                                <option value="">Select type</option>
+                                <option value="main">Main Teacher</option>
+                                <option value="assistant">Assistant Teacher</option>
+                                <option value="substitute">Substitute Teacher</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="startDate">Start Date</label>
+                            <input type="date" id="startDate" required>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-primary" onclick="assignTeacher()">Assign Teacher</button>
+                        <button type="button" class="btn-secondary" onclick="closeClassModal()">Cancel</button>
+                    </div>
+                    
+                    <!-- Current Assignments -->
+                    <div class="current-assignments">
+                        <h4>Current Teacher Assignments</h4>
+                        <div class="assignment-list">
+                            <div class="assignment-item">
+                                <div class="assignment-info">
+                                    <strong>Grade 1A</strong> - Ms. Sarah Johnson (Main Teacher)
+                                    <span class="assignment-date">Since: 2025-01-15</span>
+                                </div>
+                                <button class="btn-remove" onclick="removeAssignment('1')">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            <div class="assignment-item">
+                                <div class="assignment-info">
+                                    <strong>Grade 2B</strong> - Mr. David Smith (Main Teacher)
+                                    <span class="assignment-date">Since: 2025-01-20</span>
+                                </div>
+                                <button class="btn-remove" onclick="removeAssignment('2')">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Kids Section (Hidden by default) -->
+    <div class="main-content" id="kids-section" style="display: none;">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-left">
+                <h1>Kids Management</h1>
+                <span class="date">All student details are automatically saved to database</span>
+            </div>
+            <div class="header-right">
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search here..." id="kids-search">
+                </div>
+                <div class="header-icons">
+                    <i class="fas fa-sync-alt" onclick="loadStudentStats()"></i>
+                    <i class="fas fa-bell"></i>
+                    <div class="profile-info">
+                        <div class="profile-avatar css-avatar" data-initial="A">A</div>
+                        <div>
+                            <span class="profile-name" id="adminNameKids">Admin User</span>
+                            <span class="profile-role">Admin</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kids Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card total">
+                <div class="stat-number" id="totalStudents">0</div>
+                <div class="stat-label">Total</div>
+            </div>
+            <div class="stat-card boys">
+                <div class="stat-number" id="totalBoys">0</div>
+                <div class="stat-label">Boys</div>
+            </div>
+            <div class="stat-card girls">
+                <div class="stat-number" id="totalGirls">0</div>
+                <div class="stat-label">Girls</div>
+            </div>
+        </div>
+
+        <!-- Students Table -->
+        <div class="students-container">
+            <div class="students-header">
+                <div class="search-filter">
+                    <input type="text" placeholder="Search here..." id="student-table-search">
+                    <select id="filter-all">
+                        <option value="all">All</option>
+                        <option value="boys">Boys</option>
+                        <option value="girls">Girls</option>
+                    </select>
+                </div>
+                <button class="btn-add-kids" onclick="openRegistrationModal('student')">
+                    <i class="fas fa-plus"></i>
+                    Add Kids
+                </button>
+            </div>
+
+            <div class="students-table-container">
+                <table class="students-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Index No</th>
+                            <th>Class</th>
+                            <th>Contact</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="students-table-body">
+                        <!-- Students will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination">
+                <button class="pagination-btn" id="prev-page" onclick="changePage(-1)">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <span class="page-info">
+                    <span id="current-page">1</span>
+                </span>
+                <button class="pagination-btn" id="next-page" onclick="changePage(1)">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Teachers Section (Hidden by default) -->
+    <div class="main-content" id="teachers-section" style="display: none;">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-left">
+                <h1>Teachers</h1>
+                <span class="date">Teachers Management</span>
+            </div>
+            <div class="header-right">
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search here..." id="teachers-search">
+                </div>
+                <div class="header-icons">
+                    <i class="fas fa-sync-alt" onclick="loadTeacherStats()"></i>
+                    <i class="fas fa-bell"></i>
+                    <div class="profile-info">
+                        <div class="profile-avatar css-avatar" data-initial="A">A</div>
+                        <div>
+                            <span class="profile-name" id="adminNameTeachers">Admin User</span>
+                            <span class="profile-role">Admin</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Teachers Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card total">
+                <div class="stat-number" id="totalTeachersCount">0</div>
+                <div class="stat-label">Total Teachers</div>
+            </div>
+            <div class="stat-card active">
+                <div class="stat-number" id="activeTeachers">0</div>
+                <div class="stat-label">Active</div>
+            </div>
+            <div class="stat-card inactive">
+                <div class="stat-number" id="inactiveTeachers">0</div>
+                <div class="stat-label">Inactive</div>
+            </div>
+        </div>
+
+        <!-- Teachers Table -->
+        <div class="teachers-container">
+            <div class="teachers-header">
+                <div class="search-filter">
+                    <input type="text" placeholder="Search here..." id="teacher-table-search">
+                    <select id="filter-teachers">
+                        <option value="all">All</option>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+                </div>
+                <button class="btn-add-teacher" onclick="openRegistrationModal('teacher')">
+                    <i class="fas fa-plus"></i>
+                    Add Teacher
+                </button>
+            </div>
+
+            <div class="teachers-table-container">
+                <table class="teachers-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Index No</th>
+                            <th>Subject</th>
+                            <th>Contact</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="teachers-table-body">
+                        <!-- Teachers will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination">
+                <button class="pagination-btn" id="teacher-prev-page" onclick="changeTeacherPage(-1)">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <span class="page-info">
+                    <span id="teacher-current-page">1</span>
+                </span>
+                <button class="pagination-btn" id="teacher-next-page" onclick="changeTeacherPage(1)">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Inactive Users Section (Hidden by default) -->
+    <div class="main-content" id="inactive-users-section" style="display: none;">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-left">
+                <h1>Inactive Users</h1>
+                <span class="date">Manage Deleted Users</span>
+            </div>
+            <div class="header-right">
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search here..." id="inactive-users-search">
+                </div>
+                <div class="header-icons">
+                    <i class="fas fa-sync-alt" onclick="loadInactiveUsers()"></i>
+                    <i class="fas fa-bell"></i>
+                    <div class="profile-info">
+                        <div class="profile-avatar css-avatar" data-initial="A">A</div>
+                        <div>
+                            <span class="profile-name" id="adminNameInactive">Admin User</span>
+                            <span class="profile-role">Admin</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Inactive Users Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card inactive">
+                <div class="stat-number" id="totalInactiveCount">0</div>
+                <div class="stat-label">Total Inactive</div>
+            </div>
+            <div class="stat-card warning">
+                <div class="stat-number" id="inactiveStudentsCount">0</div>
+                <div class="stat-label">Inactive Students</div>
+            </div>
+            <div class="stat-card warning">
+                <div class="stat-number" id="inactiveTeachersCount">0</div>
+                <div class="stat-label">Inactive Teachers</div>
+            </div>
+        </div>
+
+        <!-- Cleanup Section -->
+        <div class="cleanup-section">
+            <div class="cleanup-header">
+                <h3>Cleanup Options</h3>
+                <div class="cleanup-actions">
+                    <button class="btn-cleanup-warning" onclick="showCleanupDialog()">
+                        <i class="fas fa-trash-alt"></i>
+                        Bulk Cleanup
+                    </button>
+                    <select id="cleanup-days">
+                        <option value="30">Older than 30 days</option>
+                        <option value="60">Older than 60 days</option>
+                        <option value="90">Older than 90 days</option>
+                        <option value="180">Older than 6 months</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Inactive Users Table -->
+        <div class="inactive-users-container">
+            <div class="inactive-users-header">
+                <div class="search-filter">
+                    <input type="text" placeholder="Search inactive users..." id="inactive-table-search">
+                    <select id="filter-inactive-role">
+                        <option value="all">All Roles</option>
+                        <option value="student">Students Only</option>
+                        <option value="teacher">Teachers Only</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="inactive-users-table-container">
+                <table class="inactive-users-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Role</th>
+                            <th>Email</th>
+                            <th>Deactivated Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inactive-users-table-body">
+                        <!-- Inactive users will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination">
+                <button class="pagination-btn" id="inactive-prev-page" onclick="changeInactivePage(-1)">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <span class="page-info">
+                    <span id="inactive-current-page">1</span>
+                </span>
+                <button class="pagination-btn" id="inactive-next-page" onclick="changeInactivePage(1)">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Attendance Section (Hidden by default) -->
+    <div class="main-content" id="attendance-section" style="display: none;">
+        <div class="header">
+            <div class="header-left">
+                <h1>Attendance Management</h1>
+                <span class="date">Track and manage attendance records</span>
+            </div>
+            <div class="header-right">
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search attendance..." id="attendance-search">
+                </div>
+                <div class="header-icons">
+                    <i class="fas fa-sync-alt"></i>
+                    <i class="fas fa-bell"></i>
+                    <div class="profile-info">
+                        <div class="profile-avatar css-avatar" data-initial="A">A</div>
+                        <div>
+                            <span class="profile-name">Admin User</span>
+                            <span class="profile-role">Admin</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Attendance Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card total">
+                <div class="stat-number">95%</div>
+                <div class="stat-label">Overall Attendance</div>
+            </div>
+            <div class="stat-card present">
+                <div class="stat-number">142</div>
+                <div class="stat-label">Present Today</div>
+            </div>
+            <div class="stat-card absent">
+                <div class="stat-number">8</div>
+                <div class="stat-label">Absent Today</div>
+            </div>
+        </div>
+
+        <div class="attendance-content">
+            <p>Attendance management features will be implemented here.</p>
+        </div>
+    </div>
+
+    <!-- Finance Section (Hidden by default) -->
+    <div class="main-content" id="finance-section" style="display: none;">
+        <div class="header">
+            <div class="header-left">
+                <h1>Finance Management</h1>
+                <span class="date">Manage fees, payments, and financial records</span>
+            </div>
+            <div class="header-right">
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search finance..." id="finance-search">
+                </div>
+                <div class="header-icons">
+                    <i class="fas fa-sync-alt"></i>
+                    <i class="fas fa-bell"></i>
+                    <div class="profile-info">
+                        <div class="profile-avatar css-avatar" data-initial="A">A</div>
+                        <div>
+                            <span class="profile-name">Admin User</span>
+                            <span class="profile-role">Admin</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Finance Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card revenue">
+                <div class="stat-number">Rs. 540,000</div>
+                <div class="stat-label">Total Revenue</div>
+            </div>
+            <div class="stat-card pending">
+                <div class="stat-number">Rs. 45,000</div>
+                <div class="stat-label">Pending Payments</div>
+            </div>
+            <div class="stat-card overdue">
+                <div class="stat-number">Rs. 12,000</div>
+                <div class="stat-label">Overdue</div>
+            </div>
+        </div>
+
+        <div class="finance-content">
+            <p>Finance management features will be implemented here.</p>
+        </div>
+    </div>
+
+    <!-- Events & Activities Section (Hidden by default) -->
+    <div class="main-content" id="events-section" style="display: none;">
+        <div class="header">
+            <div class="header-left">
+                <h1>Events & Activities</h1>
+                <span class="date">Manage school events and activities</span>
+            </div>
+            <div class="header-right">
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search events..." id="events-search">
+                </div>
+                <div class="header-icons">
+                    <i class="fas fa-sync-alt"></i>
+                    <i class="fas fa-bell"></i>
+                    <div class="profile-info">
+                        <div class="profile-avatar css-avatar" data-initial="A">A</div>
+                        <div>
+                            <span class="profile-name">Admin User</span>
+                            <span class="profile-role">Admin</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Events Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card total">
+                <div class="stat-number">12</div>
+                <div class="stat-label">Total Events</div>
+            </div>
+            <div class="stat-card upcoming">
+                <div class="stat-number">5</div>
+                <div class="stat-label">Upcoming</div>
+            </div>
+            <div class="stat-card completed">
+                <div class="stat-number">7</div>
+                <div class="stat-label">Completed</div>
+            </div>
+        </div>
+
+        <div class="events-content">
+            <p>Events and activities management features will be implemented here.</p>
+        </div>
+    </div>
+
+    <!-- Messages Section (Hidden by default) -->
+    <div class="main-content" id="messages-section" style="display: none;">
+        <div class="header">
+            <div class="header-left">
+                <h1>Messages & Communications</h1>
+                <span class="date">Send and manage messages</span>
+            </div>
+            <div class="header-right">
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search messages..." id="messages-search">
+                </div>
+                <div class="header-icons">
+                    <i class="fas fa-sync-alt"></i>
+                    <i class="fas fa-bell"></i>
+                    <div class="profile-info">
+                        <div class="profile-avatar css-avatar" data-initial="A">A</div>
+                        <div>
+                            <span class="profile-name">Admin User</span>
+                            <span class="profile-role">Admin</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Messages Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card total">
+                <div class="stat-number">45</div>
+                <div class="stat-label">Total Messages</div>
+            </div>
+            <div class="stat-card unread">
+                <div class="stat-number">8</div>
+                <div class="stat-label">Unread</div>
+            </div>
+            <div class="stat-card sent">
+                <div class="stat-number">23</div>
+                <div class="stat-label">Sent Today</div>
+            </div>
+        </div>
+
+        <div class="messages-content">
+            <p>Message management features will be implemented here.</p>
+        </div>
+    </div>
+
+    <!-- Settings Section (Hidden by default) -->
+    <div class="main-content" id="settings-section" style="display: none;">
+        <div class="header">
+            <div class="header-left">
+                <h1>System Settings</h1>
+                <span class="date">Configure system preferences</span>
+            </div>
+            <div class="header-right">
+                <div class="header-icons">
+                    <i class="fas fa-sync-alt"></i>
+                    <i class="fas fa-bell"></i>
+                    <div class="profile-info">
+                        <div class="profile-avatar css-avatar" data-initial="A">A</div>
+                        <div>
+                            <span class="profile-name">Admin User</span>
+                            <span class="profile-role">Admin</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="settings-content">
+            <p>System settings will be implemented here.</p>
+        </div>
+    </div>
+
+    <!-- Profile Section (Hidden by default) -->
+    <div class="main-content" id="profile-section" style="display: none;">
+        <div class="header">
+            <div class="header-left">
+                <h1>Admin Profile</h1>
+                <span class="date">Manage your admin profile</span>
+            </div>
+            <div class="header-right">
+                <div class="header-icons">
+                    <i class="fas fa-sync-alt"></i>
+                    <i class="fas fa-bell"></i>
+                    <div class="profile-info">
+                        <div class="profile-avatar css-avatar" data-initial="A">A</div>
+                        <div>
+                            <span class="profile-name">Admin User</span>
+                            <span class="profile-role">Admin</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-content">
+            <p>Profile management will be implemented here.</p>
+        </div>
+    </div>
+
+    <script src="../../assets/js/config.js"></script>
+    <script src="../../assets/js/admin-dashboard.js"></script>
+</body>
+</html>

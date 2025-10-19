@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meal Management - Bubbly Admin</title>
+    <link rel="stylesheet" href="../../assets/css/admin-dashboard.css">
+    <link rel="stylesheet" href="../../assets/css/meal-management.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <h2><i class="fas fa-home"></i> Dashboard</h2>
+            </div>
+            <nav class="nav-menu">
+                <!-- Quick Access Section -->
+                <div class="nav-section">
+                    <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('dashboard')">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('inactive-users')">
+                        <i class="fas fa-user-slash"></i>
+                        <span>Inactive Users</span>
+                    </a>
+                    <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('kids')">
+                        <i class="fas fa-child"></i>
+                        <span>Kids</span>
+                    </a>
+                    <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('teachers')">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <span>Teachers</span>
+                    </a>
+                    <a href="class-management.html" class="nav-item">
+                        <i class="fas fa-school"></i>
+                        <span>Classes</span>
+                    </a>
+                </div>
+                
+                <!-- Management Section -->
+                <div class="nav-section">
+                    <div class="nav-section-title">Management</div>
+                    <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('attendance')">
+                        <i class="fas fa-calendar-check"></i>
+                        <span>Attendance</span>
+                    </a>
+                    <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('finance')">
+                        <i class="fas fa-dollar-sign"></i>
+                        <span>Finance</span>
+                    </a>
+                    <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('events')">
+                        <i class="fas fa-calendar"></i>
+                        <span>Events & Activities</span>
+                    </a>
+                    <a href="#meal-management" class="nav-item active">
+                        <i class="fas fa-utensils"></i>
+                        <span>Meal</span>
+                    </a>
+                    <a href="media-gallery.html" class="nav-item">
+                        <i class="fas fa-images"></i>
+                        <span>Media & Gallery</span>
+                    </a>
+                </div>
+                
+                <!-- Communication Section -->
+                <div class="nav-section">
+                    <div class="nav-section-title">Communication</div>
+                    <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('messages')">
+                        <i class="fas fa-envelope"></i>
+                        <span>Messages</span>
+                    </a>
+                </div>
+                
+                <!-- Account Section -->
+                <div class="nav-divider"></div>
+                <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('settings')">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('profile')">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+                <a href="#" class="nav-item" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Log Out</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="content-header">
+                <div class="header-left">
+                    <h1><i class="fas fa-utensils"></i> Meal Management</h1>
+                    <p>Plan and manage weekly meal menus for students</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" id="importBtn">
+                        <i class="fas fa-file-import"></i>
+                        Import Menu
+                    </button>
+                    <button class="btn btn-danger" id="deleteWeekBtn">
+                        <i class="fas fa-trash"></i>
+                        Delete Week
+                    </button>
+                    <button class="btn btn-primary" id="createWeekBtn">
+                        <i class="fas fa-plus"></i>
+                        New Week Menu
+                    </button>
+                </div>
+            </div>
+
+
+            <!-- Meal Planning Grid -->
+            <div class="meal-planning-container">
+                <div class="meal-grid" id="mealGrid">
+                    <!-- Days will be dynamically generated -->
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Create/Edit Week Modal -->
+    <div class="modal-overlay" id="weekModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="weekModalTitle">Create New Week Menu</h3>
+                <button class="modal-close" id="closeWeekModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="weekForm">
+                    <div class="form-group">
+                        <label for="weekTitle">Menu Title</label>
+                        <input type="text" id="weekTitle" name="title" placeholder="e.g., Week of January 15-21, 2024" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="weekStartDate">Week Start Date (Monday)</label>
+                        <input type="date" id="weekStartDate" name="weekStartDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="weekNotes">Notes (Optional)</label>
+                        <textarea id="weekNotes" name="notes" placeholder="Any special notes for this week..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelWeekBtn">Cancel</button>
+                <button class="btn btn-primary" id="saveWeekBtn">Create Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Meal Edit Modal -->
+    <div class="modal-overlay" id="mealModal">
+        <div class="modal meal-modal">
+            <div class="modal-header">
+                <h3 id="mealModalTitle">Edit Meals for Monday</h3>
+                <button class="modal-close" id="closeMealModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="meal-categories">
+                    <!-- Breakfast -->
+                    <div class="meal-category">
+                        <div class="category-header">
+                            <h4><i class="fas fa-sun"></i> Breakfast</h4>
+                            <button class="btn btn-sm btn-primary" onclick="addMealItem('breakfast')">
+                                <i class="fas fa-plus"></i> Add Item
+                            </button>
+                        </div>
+                        <div class="meal-items" id="breakfastItems">
+                            <!-- Dynamic meal items -->
+                        </div>
+                    </div>
+
+                    <!-- Snacks -->
+                    <div class="meal-category">
+                        <div class="category-header">
+                            <h4><i class="fas fa-cookie-bite"></i> Snacks</h4>
+                            <button class="btn btn-sm btn-primary" onclick="addMealItem('snacks')">
+                                <i class="fas fa-plus"></i> Add Item
+                            </button>
+                        </div>
+                        <div class="meal-items" id="snacksItems">
+                            <!-- Dynamic meal items -->
+                        </div>
+                    </div>
+
+                    <!-- Lunch -->
+                    <div class="meal-category">
+                        <div class="category-header">
+                            <h4><i class="fas fa-hamburger"></i> Lunch</h4>
+                            <button class="btn btn-sm btn-primary" onclick="addMealItem('lunch')">
+                                <i class="fas fa-plus"></i> Add Item
+                            </button>
+                        </div>
+                        <div class="meal-items" id="lunchItems">
+                            <!-- Dynamic meal items -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-notes">
+                    <label for="dayNotes">Day Notes</label>
+                    <textarea id="dayNotes" placeholder="Any special notes for this day..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelMealBtn">Cancel</button>
+                <button class="btn btn-primary" id="saveMealBtn">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Meal Item Template -->
+    <template id="mealItemTemplate">
+        <div class="meal-item">
+            <div class="meal-item-header">
+                <input type="text" class="meal-name" placeholder="Meal name" required>
+                <div class="meal-item-actions">
+                    <button class="btn btn-icon btn-success" onclick="addMealItemAfter(this)" title="Add new meal item">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <button class="btn btn-icon btn-danger" onclick="removeMealItem(this)" title="Delete meal item">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <i class="toast-icon fas fa-check-circle"></i>
+            <span class="toast-message">Message</span>
+        </div>
+        <button class="toast-close">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <script src="../../assets/js/meal-management.js"></script>
+    
+    <script>
+        // Navigation function for connecting sections
+        function navigateToSection(sectionName) {
+            // Store the target section in localStorage so admin dashboard can show it
+            localStorage.setItem('targetSection', sectionName);
+            // Navigate to admin dashboard - it will automatically show the correct section
+            window.location.href = 'admin-dashboard.html#' + sectionName;
+        }
+    </script>
+</body>
+</html>

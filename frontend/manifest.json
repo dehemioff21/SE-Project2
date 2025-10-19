@@ -1,0 +1,203 @@
+{
+  "name": "Cubby - Education Platform for Kids",
+  "short_name": "Cubby",
+  "description": "The best place to learn and play for kids - Professional curriculum, personal mentoring, and fun learning experiences",
+  "version": "1.0.0",
+  "start_url": "/frontend/modern-index.html",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "theme_color": "#FF6B35",
+  "background_color": "#FFF8F0",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": [
+    "education",
+    "kids",
+    "learning",
+    "children"
+  ],
+  "icons": [
+    {
+      "src": "../Images/logo.jpg",
+      "sizes": "72x72",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "../Images/logo.jpg",
+      "sizes": "96x96",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "../Images/logo.jpg",
+      "sizes": "128x128",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "../Images/logo.jpg",
+      "sizes": "144x144",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "../Images/logo.jpg",
+      "sizes": "152x152",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "../Images/logo.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "../Images/logo.jpg",
+      "sizes": "384x384",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "../Images/logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "../Images/1.png",
+      "sizes": "640x480",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Hero section showing happy children learning"
+    },
+    {
+      "src": "../Images/2.png",
+      "sizes": "640x480",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Teacher with students in classroom"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Home",
+      "short_name": "Home",
+      "description": "Go to homepage",
+      "url": "/frontend/modern-index.html#home",
+      "icons": [
+        {
+          "src": "../Images/logo.jpg",
+          "sizes": "96x96",
+          "type": "image/jpeg"
+        }
+      ]
+    },
+    {
+      "name": "About Us",
+      "short_name": "About",
+      "description": "Learn about our programs",
+      "url": "/frontend/modern-index.html#about",
+      "icons": [
+        {
+          "src": "../Images/logo.jpg",
+          "sizes": "96x96",
+          "type": "image/jpeg"
+        }
+      ]
+    },
+    {
+      "name": "Services",
+      "short_name": "Services",
+      "description": "View our educational services",
+      "url": "/frontend/modern-index.html#services",
+      "icons": [
+        {
+          "src": "../Images/logo.jpg",
+          "sizes": "96x96",
+          "type": "image/jpeg"
+        }
+      ]
+    },
+    {
+      "name": "Contact",
+      "short_name": "Contact",
+      "description": "Get in touch with us",
+      "url": "/frontend/modern-index.html#contact",
+      "icons": [
+        {
+          "src": "../Images/logo.jpg",
+          "sizes": "96x96",
+          "type": "image/jpeg"
+        }
+      ]
+    }
+  ],
+  "related_applications": [
+    {
+      "platform": "play",
+      "url": "https://play.google.com/store/apps/details?id=com.cubby.education",
+      "id": "com.cubby.education"
+    },
+    {
+      "platform": "itunes",
+      "url": "https://apps.apple.com/app/cubby-education/id123456789",
+      "id": "123456789"
+    }
+  ],
+  "prefer_related_applications": false,
+  "edge_side_panel": {
+    "preferred_width": 400
+  },
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  },
+  "protocol_handlers": [
+    {
+      "protocol": "web+cubby",
+      "url": "/frontend/modern-index.html?action=%s"
+    }
+  ],
+  "file_handlers": [
+    {
+      "action": "/frontend/modern-index.html",
+      "accept": {
+        "image/*": [".png", ".jpg", ".jpeg", ".gif", ".webp"]
+      }
+    }
+  ],
+  "share_target": {
+    "action": "/frontend/modern-index.html",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url",
+      "files": [
+        {
+          "name": "files",
+          "accept": ["image/*", "application/pdf"]
+        }
+      ]
+    }
+  },
+  "permissions": [
+    "notifications",
+    "background-sync",
+    "persistent-storage"
+  ],
+  "features": [
+    "web-share",
+    "notifications",
+    "background-sync",
+    "offline-capable",
+    "responsive-design",
+    "accessibility"
+  ]
+}

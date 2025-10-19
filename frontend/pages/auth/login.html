@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Login - Bubby Education Platform</title>
+    <link rel="stylesheet" href="../../assets/css/login-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+        <meta name="description" content="Login to Bubby - The best place to learn and play for kids">
+</head>
+<body>
+    <div class="login-container">
+        <!-- Left: Form -->
+        <form id="loginForm" class="login-form" method="post" action="/api/auth/login">
+                <!-- Brand -->
+                <div class="logo">
+                    <h1>Buddy</h1>
+                </div>
+            <h2>Hello, Welcome back!</h2>
+            <p>Welcome back! Please enter your details.</p>
+
+            <!-- Decorative paper plane and dashed path -->
+            <div class="paper-plane-wrap" aria-hidden="true">
+                <svg class="paper-plane" width="72" height="60" viewBox="0 0 72 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2 30 L70 4 L44 34 L70 56 Z" fill="#FFB366" stroke="#FF8C00" stroke-width="1" opacity="0.95"/>
+                </svg>
+                <svg class="dashed-path" width="220" height="120" viewBox="0 0 220 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M10 100 C40 30, 120 30, 180 60" stroke="#F5C27A" stroke-width="3" stroke-dasharray="8 8" fill="none" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <!-- Hidden email field for better autofill support -->
+            <input type="email" style="display: none;" autocomplete="email">
+            
+            <!-- ID / Email -->
+            <div class="form-group">
+                <label for="indexNo">ID</label>
+                <div class="input-container">
+                    <i class="fas fa-user input-icon"></i>
+                    <input 
+                        type="text" 
+                        id="indexNo" 
+                        name="indexNo" 
+                        placeholder="Enter your Index No"
+                        required 
+                        autocomplete="username"
+                        data-user-typed="false"
+                    >
+                </div>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-container">
+                    <i class="fas fa-lock input-icon"></i>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        placeholder="Enter your Password"
+                        required 
+                        autocomplete="current-password"
+                        data-user-typed="false"
+                    >
+                    <button type="button" class="password-toggle" onclick="togglePassword()" aria-label="Toggle password visibility">👁️</button>
+                </div>
+            </div>
+
+            <!-- Options row -->
+            <div class="form-options">
+                <label class="checkbox">
+                    <input type="checkbox" id="rememberMe" autocomplete="off">
+                    Remember me
+                </label>
+                <a class="forgot-password" href="#">Forgot Password</a>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="login-btn">
+                Login
+            </button>
+
+            <div class="back-home">
+                <a href="index.html"><i class="fas fa-arrow-left"></i> Back to Home</a>
+            </div>
+        </form>
+
+        <!-- Right: Visual -->
+        <div class="login-image">
+            <div class="image-content">
+                <div class="child-image">
+                    <img src="../../Images/5.png" alt="Happy child learning">
+                </div>
+                <!-- Floating elements to match the design -->
+                <div class="floating-elements">
+                    <div class="element en">EN</div>
+                    <div class="element quote">"</div>
+                    <div class="element rocket">🚀</div>
+                    <div class="element code">&lt;/&gt;</div>
+                    <div class="element math">√∑</div>
+                    <div class="element quote-bottom">"</div>
+                </div>
+            </div>
+            <!-- Bottom orange panel -->
+            <div class="bottom-section">
+                <div class="bottom-content">
+                    <h3>Make sure both you and your customers enjoy a hassle-free experience</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../../assets/js/login-script.js"></script>
+    <script>
+        // Focus the first input for better UX
+        window.addEventListener('DOMContentLoaded', () => {
+            const idInput = document.getElementById('indexNo');
+            if (idInput) idInput.focus();
+        });
+    </script>
+    
+</body>
+</html>

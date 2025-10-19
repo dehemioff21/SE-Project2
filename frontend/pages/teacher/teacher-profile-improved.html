@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Profile - Bubby</title>
+    <link rel="stylesheet" href="../../assets/css/teacher-profile-improved.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="spinner"></div>
+        <p>Loading profile...</p>
+    </div>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="brand">
+                <a href="../../teacher-dashboard.html" class="logo">
+                    <img src="../Images/Bubbly copy.png" alt="Bubby logo" class="logo-img" />
+                </a>
+                <div class="search">
+                    <input type="text" placeholder="Search anything here...">
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <a href="../../teacher-dashboard.html" class="nav-link">Dashboard</a>
+                <a href="#" class="nav-link">Classes</a>
+                <a href="#" class="nav-link">Students</a>
+                <a href="#" class="nav-link active">Profile</a>
+            </nav>
+            <div class="header-actions">
+                <button class="icon-btn" title="Search"><i class="fas fa-search"></i></button>
+                <button class="icon-btn" title="Notifications"><i class="fas fa-bell"></i></button>
+                <div class="profile-pop">
+                    <img id="headerAvatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop&auto=format&q=80" alt="avatar">
+                    <div class="profile-name" id="headerUserName">Teacher</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Profile Header -->
+            <div class="profile-header">
+                <button onclick="window.location.href='../../teacher-dashboard.html'" class="back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Dashboard
+                </button>
+                <h1>Teacher Profile <span class="teacher-badge">EDUCATOR</span></h1>
+                <p>Manage your professional information and teaching details</p>
+            </div>
+
+            <!-- Profile Form -->
+            <form id="profileForm" class="profile-form">
+                <!-- Photo Upload Section -->
+                <div class="form-section">
+                    <h3>Profile Photo</h3>
+                    <div class="photo-upload-section">
+                        <div class="current-photo">
+                            <img id="currentPhoto" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&auto=format&q=80" alt="Current Photo">
+                        </div>
+                        <div class="photo-upload-area" id="photoUploadArea">
+                            <input type="file" id="photoUpload" accept="image/*" hidden>
+                            <i class="fas fa-camera"></i>
+                            <p>Drag and drop or click here to select</p>
+                            <small>JPG, PNG or GIF (Max 5MB)</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Personal Details Section -->
+                <div class="form-section">
+                    <h3>Personal Details</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name</label>
+                            <input type="text" id="firstName" name="firstName" placeholder="John">
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name</label>
+                            <input type="text" id="lastName" name="lastName" placeholder="Doe">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" name="fullName" placeholder="Mario">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="initialWithName">Initial with Name</label>
+                            <input type="text" id="initialWithName" name="initialWithName" placeholder="Mr/Ms">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label for="address">Address</label>
+                            <textarea id="address" name="address" rows="3" placeholder="Matara"></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" placeholder="test@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone *</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+94765567800" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="dateOfBirth">Date Of Birth</label>
+                            <input type="date" id="dateOfBirth" name="dateOfBirth" placeholder="test@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Gender</label>
+                            <div class="gender-options">
+                                <div class="gender-option">
+                                    <input type="radio" id="male" name="gender" value="male">
+                                    <label for="male">Male</label>
+                                </div>
+                                <div class="gender-option">
+                                    <input type="radio" id="female" name="gender" value="female">
+                                    <label for="female">Female</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="photo">Photo *</label>
+                            <div class="photo-upload-area">
+                                <p>Drag and drop or<br>click here to select</p>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="specialNotes">Special Notes</label>
+                            <textarea id="specialNotes" name="specialNotes" rows="4" placeholder="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Education Section -->
+                <div class="form-section">
+                    <h3>Education</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="university">University *</label>
+                            <input type="text" id="university" name="university" placeholder="University At Oxford -Harward" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="degree">Degree *</label>
+                            <input type="text" id="degree" name="degree" placeholder="History Major" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="startDate">Start & End Date *</label>
+                            <input type="date" id="startDate" name="startDate" placeholder="September 2013" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="endDate">End Date *</label>
+                            <input type="date" id="endDate" name="endDate" placeholder="September 2017" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="experience">Year of Work Experience</label>
+                            <input type="number" id="experience" name="experience" min="0" max="50">
+                        </div>
+                        <div class="work-place-section">
+                            <div class="form-group">
+                                <label for="workPlace">Work Place</label>
+                                <input type="text" id="workPlace" name="workPlace">
+                            </div>
+                            <button type="button" class="add-btn">Add</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="window.location.href='../../teacher-dashboard.html'">
+                        Cancel
+                    </button>
+                    <button type="button" id="editBtn" class="btn-primary">
+                        <i class="fas fa-edit"></i>
+                        Edit Profile
+                    </button>
+                    <button type="submit" id="saveBtn" class="btn-primary" style="display: none;">
+                        <i class="fas fa-save"></i>
+                        Save
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Success!</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <p>Your profile has been updated successfully!</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../../assets/js/config.js"></script>
+    <script src="../../assets/js/teacher-profile-improved.js"></script>
+</body>
+</html>
